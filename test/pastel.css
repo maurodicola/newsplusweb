@@ -15,3 +15,22 @@ body.pastel-directory{color-scheme:light;--bg:#faf9f6;--surface:#fff;--text:#303
 .pastel-directory .links a:hover,.pastel-directory .links a:focus-visible{transform:none;box-shadow:none;outline:3px solid var(--ink);outline-offset:2px}
 .pastel-directory .to-top a{display:inline-block;background:#eaeae6;border-radius:8px;padding:.5rem 1rem}
 @media(max-width:600px){.pastel-directory .links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Schede editoriali con descrizioni */
+.pastel-directory .links a{flex-direction:column;gap:.55rem;aspect-ratio:auto;min-height:180px;height:100%;padding:1rem}
+.pastel-directory .links .tile-title{font-size:1.15rem;font-weight:700}
+.pastel-directory .links .tile-description{font-size:.9rem;font-weight:400;line-height:1.45}
+.pastel-directory .links{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pastel-directory .writing,.pastel-directory .card{background:var(--tile,#dce8f5);color:var(--ink,#305580);border:0;box-shadow:none}
+.pastel-directory .writing h3,.pastel-directory .card-body h2,.pastel-directory .card-body p,.pastel-directory .writing .meta{color:inherit}
+.pastel-directory .writing:hover,.pastel-directory .card:hover,.pastel-directory .writing:focus-visible,.pastel-directory .card:focus-visible{transform:none;box-shadow:none;outline:3px solid currentColor;outline-offset:2px}
+.pastel-directory.home .card:nth-child(6n+1){--tile:#dce8f5;--ink:#305580}
+.pastel-directory.home .card:nth-child(6n+2){--tile:#f3e3d3;--ink:#805333}
+.pastel-directory.home .card:nth-child(6n+3){--tile:#e8e0f0;--ink:#695180}
+.pastel-directory.home .card:nth-child(6n+4){--tile:#dcebe0;--ink:#365f45}
+.pastel-directory.home .card:nth-child(6n+5){--tile:#f5edcb;--ink:#786522}
+.pastel-directory.home .card:nth-child(6n+6){--tile:#eedde2;--ink:#854f60}
+@media(min-width:1000px){.pastel-directory .links a{aspect-ratio:1.25}}
+@media(max-width:850px){.pastel-directory .links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.pastel-directory .links{grid-template-columns:repeat(2,minmax(0,1fr))}.pastel-directory .links a{padding:.75rem;min-height:190px}}
+@media(max-width:340px){.pastel-directory .links{grid-template-columns:1fr}}
