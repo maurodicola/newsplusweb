@@ -33,9 +33,10 @@
       border-radius: 4px;
       background: rgba(0, 0, 0, .5);
       cursor: pointer;
+      text-decoration:none;
       overflow: hidden;
     }
-    .back-to-top{display:none}.back-to-top.is-visible{display:block}
+    .back-to-top{display:block!important;visibility:visible!important;opacity:1!important}
     .back-to-top span {
       display: block;
       width: 42px;
@@ -58,7 +59,7 @@
     }
 .home-icon{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;padding:10px;border-radius:8px;background:#eaeae6;color:#454545;text-decoration:none;margin-right:.5rem}.home-icon:focus-visible{outline:3px solid currentColor;outline-offset:3px}.back-to-top:focus-visible{outline:3px solid #777;outline-offset:3px}.pastel-directory .links .tile-description{text-align:left}.pastel-directory .site-header{text-align:left}.pastel-directory .site-header p{text-align:left}.test-header-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%}.test-header-row h1{margin:0;text-align:left}.test-header-row .home-icon{flex-shrink:0;margin:0}.pastel-directory .intro{text-align:left}
 </style></head>
-<body class="pastel-directory">
+<body class="pastel-directory" id="inizio">
   <header class="site-header">
     <div class="test-header-row"><h1>Newspaper</h1><a class="home-icon" href="../" aria-label="Torna alla home" title="Torna alla home"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/></svg></a></div>
     <p>I siti dei principali quotidiani italiani. Ogni link si apre in una nuova scheda.</p>
@@ -109,5 +110,5 @@
   <footer class="site-footer">
     news+ web
   </footer>
-<button class="back-to-top" type="button" aria-label="Torna su" title="Torna su"><span aria-hidden="true">↑</span></button><script>(()=>{const b=document.querySelector('.back-to-top');const update=()=>{b.classList.toggle('is-visible',window.scrollY>100)};window.addEventListener('scroll',update,{passive:true});update();b.addEventListener('click',()=>{const t=document.querySelector('.home-icon, h1');if(t){if(!t.matches('a,button'))t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})})()</script></body>
+<a class="back-to-top" href="#inizio" aria-label="Torna su" title="Torna su"><span aria-hidden="true">↑</span></a></body>
 </html>
