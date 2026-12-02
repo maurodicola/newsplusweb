@@ -22,10 +22,44 @@
   <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="../../../assets/style.css">
   <script src="../../../assets/inapp.js" defer></script>
-</head>
+<style>    .back-to-top {
+      position: fixed;
+      right: 12px;
+      bottom: 10px;
+      z-index: 10100;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, .5);
+      border-radius: 4px;
+      background: rgba(0, 0, 0, .5);
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .back-to-top[hidden] { display: none; }
+    .back-to-top span {
+      display: block;
+      width: 42px;
+      height: 42px;
+      background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAMAAAAM7l6QAAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAABmUExURQAAAP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////5WfaagAAAAhdFJOUwCNiZgQzB2E+vF9up/A0OpNdAWUawZoXLTHMfTkPzUXRrNwbC0AAAB0SURBVCjP7dJJDoMwDAVQA4WEhKllaJn5978kLkIVUQML2PJXtp7tlYnuXM3D898H+gFktasa3xR2HWMgTSTwtGngA21GEe8ru4YZUemxiz9NWKelzNndl8l8M+3X2uFJ1+Qa3fBrBKBNVnGz6YR07h85nxmEZAcBhovpBwAAAABJRU5ErkJggg==) center center repeat-y;
+      opacity: .5;
+    }
+    .back-to-top:hover span, .back-to-top:focus-visible span { opacity: 1; }
+    @media (min-width: 768px) {
+      .back-to-top { right: 62px; bottom: 60px; }
+      .back-to-top span { width: 30px; height: 30px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .back-to-top:hover span {
+        background-position-y: -84px;
+        transition: background-position-y 1s cubic-bezier(.35,.75,.59,.93);
+      }
+    }
+    @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+      .back-to-top:hover span { background-position-y: -60px; }
+    }
+.home-icon{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;padding:10px;border-radius:8px;background:#eaeae6;color:#454545;text-decoration:none;margin-right:.5rem}.home-icon:focus-visible{outline:3px solid currentColor;outline-offset:3px}.back-to-top:focus-visible{outline:3px solid #777;outline-offset:3px}.pastel-directory .links .tile-description{text-align:left}</style></head>
 <body>
   <main class="article" id="inizio">
-    <header class="article-header">
+    <header class="article-header"><a class="home-icon" href="../../" aria-label="Torna alla home" title="Torna alla home"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/></svg></a>
       <a class="back" href="../">&larr; Torna agli Scritti</a>
       <h1>"Pope Leo is endangering many Catholics"</h1>
       <p class="subtitle">Quando colpire un simbolo diventa linguaggio: identità, potere e la domanda che resta.</p>
@@ -45,11 +79,11 @@
       <p>Scritto in dialogo con l'intelligenza artificiale. Questo testo è in dominio pubblico (CC0).</p>
       <a class="back" href="../">&larr; Torna agli Scritti</a>
     </footer>
-    <p class="to-top"><a href="#">↑ Torna su</a></p>
+    
   </main>
 
   <footer class="site-footer">
     <a href="../../">news+ web</a>
   </footer>
-</body>
+<button class="back-to-top" type="button" aria-label="Torna su" title="Torna su" hidden><span aria-hidden="true"></span></button><script>(()=>{const b=document.querySelector('.back-to-top');const update=()=>{b.hidden=window.scrollY<=200};window.addEventListener('scroll',update,{passive:true});update();b.addEventListener('click',()=>{const t=document.querySelector('.home-icon, h1');if(t){if(!t.matches('a,button'))t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})})()</script></body>
 </html>
