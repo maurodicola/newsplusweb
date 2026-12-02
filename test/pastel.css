@@ -20,3 +20,22 @@ body.pastel-directory{color-scheme:light;--bg:#faf9f6;--surface:#fff;--text:#303
 .pastel-directory .to-top a{display:inline-block;background:#eaeae6;border-radius:8px;padding:.5rem 1rem}
 @media(max-width:600px){.pastel-directory .links{grid-template-columns:1fr}.pastel-directory .links a{min-height:0;padding:.85rem}}
 @media(min-width:601px) and (max-width:800px){.pastel-directory .links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* TEST: geometria comune per tutte le directory e la Home. */
+body.pastel-directory .site-header,body.pastel-directory main{width:100%;max-width:1152px;margin-left:auto;margin-right:auto;padding-left:16px;padding-right:16px}
+body.pastel-directory .site-header{padding-top:24px;padding-bottom:16px;text-align:left}
+body.pastel-directory .site-header h1{font-size:clamp(1.65rem,3vw,2.25rem);line-height:1.2;color:var(--text)}
+body.pastel-directory .site-header p{font-size:1rem;line-height:1.5;margin-top:.5rem}
+body.pastel-directory .test-header-row{display:flex;align-items:center;justify-content:space-between}
+body.pastel-directory .site-header .home-icon{margin:0;flex-shrink:0}
+body.pastel-directory .links,body.pastel-directory.home .cards-4{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+body.pastel-directory .links a,body.pastel-directory.home .card{min-height:165px;border-radius:8px;text-align:left}
+body.pastel-directory .links a{padding:18px;gap:.45rem}
+body.pastel-directory.home .card{align-items:flex-start}
+body.pastel-directory.home .card-body{padding:18px}
+body.pastel-directory .links .tile-title,body.pastel-directory.home .card-body h2{font-size:1.25rem;line-height:1.25;font-weight:700}
+body.pastel-directory .links .tile-description,body.pastel-directory.home .card-body p{font-size:.95rem;line-height:1.5}
+body.pastel-directory .cards:not(.cards-4){grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+body.pastel-directory.home .card:nth-child(8){--tile:#eaeae6;--ink:#454545}
+@media(max-width:850px){body.pastel-directory .links,body.pastel-directory.home .cards-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){body.pastel-directory .links,body.pastel-directory.home .cards-4{grid-template-columns:1fr}body.pastel-directory .links a,body.pastel-directory.home .card{min-height:0}}
