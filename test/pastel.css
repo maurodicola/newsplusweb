@@ -1,7 +1,7 @@
 /* Tema pastello TEST: regole isolate dalle pagine di produzione. */
 body.pastel-directory{color-scheme:light;--bg:#faf9f6;--surface:#fff;--text:#30343b;--muted:#595b56;--accent:#454545;--border:#deded8;--shadow:none}
-.pastel-directory:not(.home) .site-header{padding:1.5rem 1rem .75rem}
-.pastel-directory:not(.home) main{max-width:1120px;padding-bottom:1.5rem}
+
+.pastel-directory:not(.home) main{padding-bottom:1.5rem}
 .pastel-directory .group{margin-top:1.3rem;--tile:#dce8f5;--ink:#305580}
 .pastel-directory [data-tone="1"],.pastel-directory.home .card:nth-child(6n+2){--tile:#f3e3d3;--ink:#805333}
 .pastel-directory [data-tone="2"],.pastel-directory.home .card:nth-child(6n+3){--tile:#e8e0f0;--ink:#695180}
@@ -39,3 +39,11 @@ body.pastel-directory .cards:not(.cards-4){grid-template-columns:repeat(auto-fit
 body.pastel-directory.home .card:nth-child(8){--tile:#eaeae6;--ink:#454545}
 @media(max-width:850px){body.pastel-directory .links,body.pastel-directory.home .cards-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){body.pastel-directory .links,body.pastel-directory.home .cards-4{grid-template-columns:1fr}body.pastel-directory .links a,body.pastel-directory.home .card{min-height:0}}
+
+/* Allineamento esatto: stesso contenitore e stesso padding per header e main. */
+body.pastel-directory .site-header,body.pastel-directory main{box-sizing:border-box;width:100%;max-width:1152px;padding-inline:16px;margin-inline:auto}
+body.pastel-directory .site-header{padding-bottom:8px}
+body.pastel-directory main>.group:first-of-type{margin-top:0}
+body.pastel-directory .group>h2{margin-bottom:8px}
+body.pastel-directory .group{margin-top:20px}
+body.pastel-directory .site-header p{margin-bottom:0}
