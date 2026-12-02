@@ -47,3 +47,11 @@ body.pastel-directory main>.group:first-of-type{margin-top:0}
 body.pastel-directory .group>h2{margin-bottom:8px}
 body.pastel-directory .group{margin-top:20px}
 body.pastel-directory .site-header p{margin-bottom:0}
+
+/* Griglia responsive: 1 / 2 / 3 / 4 / 6 colonne. Home e opere illustrate conservano la propria struttura. */
+body.pastel-directory .site-header,body.pastel-directory main{max-width:1600px}
+body.pastel-directory .links{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(min-width:1200px){body.pastel-directory .links{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:601px) and (max-width:850px){body.pastel-directory .links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:361px) and (max-width:600px){body.pastel-directory .links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){body.pastel-directory .links{grid-template-columns:1fr}}
