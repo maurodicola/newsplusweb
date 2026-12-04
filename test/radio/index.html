@@ -65,7 +65,66 @@
 .back-to-top:hover span,.back-to-top:focus-visible span{opacity:1!important}
 @media(min-width:768px){.back-to-top{right:62px!important;bottom:60px!important}.back-to-top span{width:30px!important;height:30px!important}}
 
-</style></head>
+</style><script>if (/Silk\//i.test(navigator.userAgent)) document.documentElement.classList.add('tv-silk');</script>
+<style>
+html.tv-silk body.pastel-directory .links{grid-template-columns:repeat(6,minmax(0,1fr))}
+html.tv-silk body.pastel-directory .links li{aspect-ratio:1/1;min-height:0}
+html.tv-silk body.pastel-directory .links a{box-sizing:border-box;min-height:0;min-width:0;padding:10px;gap:6px;overflow:hidden}
+html.tv-silk body.pastel-directory .links .tile-title{font-size:40.8px;font-weight:700;line-height:1.12;flex-shrink:0;max-width:100%;overflow-wrap:normal;word-break:normal;hyphens:none}
+html.tv-silk body.pastel-directory .links .tile-description{font-size:22px;line-height:1.2;min-height:0;overflow:hidden;max-width:100%;overflow-wrap:normal;word-break:normal}
+html.tv-silk body.pastel-directory .group>h2{font-size:1.725rem;font-weight:700;line-height:1.2}
+html.tv-silk body.pastel-directory .site-header h1{font-size:clamp(44.88px,5.1vw,61.2px)}
+html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-directory .intro{font-size:22px;line-height:1.2;max-width:none}
+</style>
+<script>
+(function(){
+ if(!document.documentElement.classList.contains('tv-silk'))return;
+ function fit(){
+  var canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+  if(!ctx)return;
+  document.querySelectorAll('.links .tile-title').forEach(function(el){
+   el.style.fontSize='40.8px';
+   var a=el.parentElement,cs=getComputedStyle(a),w=a.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+   if(w<=0)return;
+   var style=getComputedStyle(el),size=40.8,words=el.textContent.trim().split(/\s+/);
+   ctx.font=style.fontWeight+' '+size+'px '+style.fontFamily;
+   var longest=Math.max.apply(null,words.map(function(word){return ctx.measureText(word).width;}));
+   if(longest>w-2)size=Math.min(size,(w-2)/longest*size);
+   el.style.fontSize=Math.floor(size*10)/10+'px';
+  });
+  var descriptions=Array.from(document.querySelectorAll('.links .tile-description'));
+  var reference=descriptions.find(function(el){return el.previousElementSibling.textContent.trim()==='CERN';})||descriptions.slice().sort(function(a,b){return Math.abs(a.textContent.length-60)-Math.abs(b.textContent.length-60);})[0];
+  if(!reference)return;
+  function available(el){
+   var a=el.parentElement,cs=getComputedStyle(a);
+   return a.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-el.previousElementSibling.offsetHeight-(parseFloat(cs.rowGap)||6);
+  }
+  function fits(el,size,maxHeight){
+   el.style.fontSize=size+'px';
+   el.style.flexShrink='0';
+   var ok=el.scrollHeight<=maxHeight+1&&el.scrollWidth<=el.clientWidth+1;
+   el.style.flexShrink='';
+   return ok;
+  }
+  var target=Math.min(reference.parentElement.clientHeight/2,available(reference));
+  if(target<=0)return;
+  var base=15.3;
+  for(var n=12;n<=40;n+=0.25){if(fits(reference,n,target))base=n;else break;}
+  descriptions.forEach(function(el){
+   var size=base,limit=available(el);
+   while(size>10&&!fits(el,size,limit))size-=0.25;
+   el.style.fontSize=size+'px';
+  });
+  document.querySelectorAll('.site-header p,.intro').forEach(function(el){el.style.fontSize=base+'px';});
+
+ }
+ window.addEventListener('resize',fit);
+ window.addEventListener('pageshow',fit);
+ document.addEventListener('DOMContentLoaded',fit);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
+</script>
+</head>
 <body class="pastel-directory">
   <header class="site-header">
     <div class="test-header-row"><h1>Radio</h1><a class="home-icon" href="../" aria-label="Torna alla home" title="Torna alla home"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/></svg></a></div>
