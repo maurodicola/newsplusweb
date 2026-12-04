@@ -44,6 +44,8 @@ body.pastel-directory.home .card:nth-child(8){--tile:#eaeae6;--ink:#454545}
 body.pastel-directory .site-header,body.pastel-directory main{box-sizing:border-box;width:100%;max-width:1152px;padding-inline:16px;margin-inline:auto}
 body.pastel-directory .site-header{padding-bottom:8px}
 body.pastel-directory main>.group:first-of-type{margin-top:0}
+/* TEST: 20px in più tra il paragrafo introduttivo e la prima sezione. */
+body.pastel-directory main>.intro + .group{margin-top:20px}
 body.pastel-directory .group>h2{margin-bottom:8px}
 body.pastel-directory .group{margin-top:20px}
 body.pastel-directory .site-header p{margin-bottom:0}
