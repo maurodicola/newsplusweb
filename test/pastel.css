@@ -45,7 +45,8 @@ body.pastel-directory .site-header,body.pastel-directory main{box-sizing:border-
 body.pastel-directory .site-header{padding-bottom:8px}
 body.pastel-directory main>.group:first-of-type{margin-top:0}
 body.pastel-directory .group>h2{margin-bottom:8px}
-body.pastel-directory .group{margin-top:20px}
+/* Spaziatura uniforme fra la fine di una sezione e il titolo della successiva. */
+body.pastel-directory .group{margin-top:36px}
 body.pastel-directory .site-header p{margin-bottom:0}
 
 /* Griglia responsive: 1 / 2 / 3 / 4 / 6 colonne. Home e opere illustrate conservano la propria struttura. */
