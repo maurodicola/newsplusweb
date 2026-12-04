@@ -73,7 +73,7 @@ html.tv-silk body.pastel-directory .links{grid-template-columns:repeat(6,minmax(
 html.tv-silk body.pastel-directory .links li{aspect-ratio:1/1;min-height:0}
 html.tv-silk body.pastel-directory .links a{box-sizing:border-box;min-height:0;min-width:0;padding:10px;gap:6px;overflow:hidden}
 html.tv-silk body.pastel-directory .links .tile-title{font-size:40.8px;font-weight:700;line-height:1.12;flex-shrink:0;max-width:100%;overflow-wrap:normal;word-break:normal;hyphens:none}
-html.tv-silk body.pastel-directory .links .tile-description{font-size:22px;line-height:1.2;min-height:0;overflow:hidden;max-width:100%;overflow-wrap:normal;word-break:normal}
+html.tv-silk body.pastel-directory .links .tile-description{font-size:26px;line-height:1.2;min-height:0;overflow:hidden;max-width:100%;overflow-wrap:normal;word-break:normal}
 html.tv-silk body.pastel-directory .group>h2{font-size:1.725rem;font-weight:700;line-height:1.2}
 html.tv-silk body.pastel-directory .site-header h1{font-size:clamp(44.88px,5.1vw,61.2px)}
 html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-directory .intro{font-size:22px;line-height:1.2;max-width:none}
@@ -110,11 +110,11 @@ html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-direc
   }
   var target=Math.min(reference.parentElement.clientHeight/2,available(reference));
   if(target<=0)return;
-  var base=15.3;
-  for(var n=12;n<=40;n+=0.25){if(fits(reference,n,target))base=n;else break;}
+  var base=26;
   descriptions.forEach(function(el){
+   if(el.dataset.tvShort)el.textContent=el.dataset.tvShort;
    var size=base,limit=available(el);
-   while(size>10&&!fits(el,size,limit))size-=0.25;
+   while(size>20&&!fits(el,size,limit))size-=0.25;
    el.style.fontSize=size+'px';
   });
   document.querySelectorAll('.site-header p,.intro').forEach(function(el){el.style.fontSize=base+'px';});
@@ -139,49 +139,49 @@ html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-direc
     <section class="group" data-tone="3">
       <h2>Le nostre web app</h2>
       <ul class="links">
-        <li><a href="https://atelier-liquidi.netlify.app/" target="_blank" rel="noopener"><span class="tile-title">Atelier Liquidi <span aria-label="(si apre in una nuova scheda)">↗</span></span><span class="tile-description">Calcolatore di liquidi fai-da-te: VG, PG, nicotina e aromi.</span></a></li>
-        <li><a href="https://tra-le-sedute.netlify.app/" target="_blank" rel="noopener"><span class="tile-title">Tra le sedute <span aria-label="(si apre in una nuova scheda)">↗</span></span><span class="tile-description">Diario privato delle emozioni, dei sogni e degli appunti per la terapia.</span></a></li>
+        <li><a href="https://atelier-liquidi.netlify.app/" target="_blank" rel="noopener"><span class="tile-title">Atelier Liquidi <span aria-label="(si apre in una nuova scheda)">↗</span></span><span class="tile-description" data-tv-short="Calcolo liquidi e aromi.">Calcolatore di liquidi fai-da-te: VG, PG, nicotina e aromi.</span></a></li>
+        <li><a href="https://tra-le-sedute.netlify.app/" target="_blank" rel="noopener"><span class="tile-title">Tra le sedute <span aria-label="(si apre in una nuova scheda)">↗</span></span><span class="tile-description" data-tv-short="Diario privato per la terapia.">Diario privato delle emozioni, dei sogni e degli appunti per la terapia.</span></a></li>
       </ul>
     </section>
     <section class="group" data-tone="3"><h2>Strumenti di uso quotidiano</h2><p class="intro">Una selezione di servizi esterni. I collegamenti si aprono in una nuova scheda.</p></section>
     <section class="group" data-tone="0">
       <h2>Meteo</h2>
       <ul class="links">
-        <li><a href="https://www.meteoam.it/" target="_blank" rel="noopener"><span class="tile-title">Meteo AM</span><span class="tile-description">Previsioni e osservazioni meteorologiche dell'Aeronautica Militare.</span></a></li>
-        <li><a href="https://www.3bmeteo.com/" target="_blank" rel="noopener"><span class="tile-title">3Bmeteo</span><span class="tile-description">Previsioni locali, mappe e aggiornamenti meteorologici.</span></a></li>
-        <li><a href="https://www.windy.com/" target="_blank" rel="noopener"><span class="tile-title">Windy</span><span class="tile-description">Mappe interattive di vento, pioggia e temperature.</span></a></li>
+        <li><a href="https://www.meteoam.it/" target="_blank" rel="noopener"><span class="tile-title">Meteo AM</span><span class="tile-description" data-tv-short="Meteo Aeronautica Militare.">Previsioni e osservazioni meteorologiche dell'Aeronautica Militare.</span></a></li>
+        <li><a href="https://www.3bmeteo.com/" target="_blank" rel="noopener"><span class="tile-title">3Bmeteo</span><span class="tile-description" data-tv-short="Previsioni meteo locali.">Previsioni locali, mappe e aggiornamenti meteorologici.</span></a></li>
+        <li><a href="https://www.windy.com/" target="_blank" rel="noopener"><span class="tile-title">Windy</span><span class="tile-description" data-tv-short="Vento, pioggia e temperature.">Mappe interattive di vento, pioggia e temperature.</span></a></li>
       </ul>
     </section>
     <section class="group" data-tone="2">
       <h2>Mappe e mobilità</h2>
       <ul class="links">
-        <li><a href="https://maps.google.com/" target="_blank" rel="noopener"><span class="tile-title">Google Maps</span><span class="tile-description">Mappe, luoghi e itinerari con diversi mezzi di trasporto.</span></a></li>
-        <li><a href="https://www.openstreetmap.org/" target="_blank" rel="noopener"><span class="tile-title">OpenStreetMap</span><span class="tile-description">Mappe geografiche aperte e collaborative.</span></a></li>
-        <li><a href="https://www.viamichelin.it/" target="_blank" rel="noopener"><span class="tile-title">ViaMichelin</span><span class="tile-description">Itinerari stradali, distanze e costi di viaggio.</span></a></li>
+        <li><a href="https://maps.google.com/" target="_blank" rel="noopener"><span class="tile-title">Google Maps</span><span class="tile-description" data-tv-short="Mappe e itinerari.">Mappe, luoghi e itinerari con diversi mezzi di trasporto.</span></a></li>
+        <li><a href="https://www.openstreetmap.org/" target="_blank" rel="noopener"><span class="tile-title">OpenStreetMap</span><span class="tile-description" data-tv-short="Mappe collaborative.">Mappe geografiche aperte e collaborative.</span></a></li>
+        <li><a href="https://www.viamichelin.it/" target="_blank" rel="noopener"><span class="tile-title">ViaMichelin</span><span class="tile-description" data-tv-short="Percorsi e costi di viaggio.">Itinerari stradali, distanze e costi di viaggio.</span></a></li>
       </ul>
     </section>
     <section class="group" data-tone="1">
       <h2>Lingue e traduzioni</h2>
       <ul class="links">
-        <li><a href="https://translate.google.it/" target="_blank" rel="noopener"><span class="tile-title">Google Traduttore</span><span class="tile-description">Traduzione automatica di testi in numerose lingue.</span></a></li>
-        <li><a href="https://www.deepl.com/translator" target="_blank" rel="noopener"><span class="tile-title">DeepL</span><span class="tile-description">Traduzione di testi e documenti con strumenti di riformulazione.</span></a></li>
-        <li><a href="https://www.wordreference.com/it/" target="_blank" rel="noopener"><span class="tile-title">WordReference</span><span class="tile-description">Dizionari bilingui, esempi e forum linguistici.</span></a></li>
+        <li><a href="https://translate.google.it/" target="_blank" rel="noopener"><span class="tile-title">Google Traduttore</span><span class="tile-description" data-tv-short="Traduzione automatica.">Traduzione automatica di testi in numerose lingue.</span></a></li>
+        <li><a href="https://www.deepl.com/translator" target="_blank" rel="noopener"><span class="tile-title">DeepL</span><span class="tile-description" data-tv-short="Traduzione di testi e documenti.">Traduzione di testi e documenti con strumenti di riformulazione.</span></a></li>
+        <li><a href="https://www.wordreference.com/it/" target="_blank" rel="noopener"><span class="tile-title">WordReference</span><span class="tile-description" data-tv-short="Dizionari e forum linguistici.">Dizionari bilingui, esempi e forum linguistici.</span></a></li>
       </ul>
     </section>
     <section class="group" data-tone="4">
       <h2>Calcoli e conversioni</h2>
       <ul class="links">
-        <li><a href="https://www.wolframalpha.com/" target="_blank" rel="noopener"><span class="tile-title">WolframAlpha</span><span class="tile-description">Calcoli, problemi matematici e dati scientifici.</span></a></li>
-        <li><a href="https://www.convertworld.com/it/" target="_blank" rel="noopener"><span class="tile-title">Convertworld</span><span class="tile-description">Conversione di unità di misura e grandezze.</span></a></li>
-        <li><a href="https://www.xe.com/" target="_blank" rel="noopener"><span class="tile-title">XE Valute</span><span class="tile-description">Tassi di cambio e conversione delle valute.</span></a></li>
+        <li><a href="https://www.wolframalpha.com/" target="_blank" rel="noopener"><span class="tile-title">WolframAlpha</span><span class="tile-description" data-tv-short="Calcoli e dati scientifici.">Calcoli, problemi matematici e dati scientifici.</span></a></li>
+        <li><a href="https://www.convertworld.com/it/" target="_blank" rel="noopener"><span class="tile-title">Convertworld</span><span class="tile-description" data-tv-short="Conversioni di misura.">Conversione di unità di misura e grandezze.</span></a></li>
+        <li><a href="https://www.xe.com/" target="_blank" rel="noopener"><span class="tile-title">XE Valute</span><span class="tile-description" data-tv-short="Cambio valute.">Tassi di cambio e conversione delle valute.</span></a></li>
       </ul>
     </section>
     <section class="group" data-tone="5">
       <h2>Documenti e informatica</h2>
       <ul class="links">
-        <li><a href="https://tools.pdf24.org/it/" target="_blank" rel="noopener"><span class="tile-title">PDF24</span><span class="tile-description">Unire, dividere, comprimere e convertire PDF.</span></a></li>
-        <li><a href="https://www.virustotal.com/" target="_blank" rel="noopener"><span class="tile-title">VirusTotal</span><span class="tile-description">Analisi di file e URL; non inviare dati riservati.</span></a></li>
-        <li><a href="https://www.speedtest.net/" target="_blank" rel="noopener"><span class="tile-title">Speedtest</span><span class="tile-description">Misura velocità Internet, download, upload e latenza.</span></a></li>
+        <li><a href="https://tools.pdf24.org/it/" target="_blank" rel="noopener"><span class="tile-title">PDF24</span><span class="tile-description" data-tv-short="Strumenti per PDF.">Unire, dividere, comprimere e convertire PDF.</span></a></li>
+        <li><a href="https://www.virustotal.com/" target="_blank" rel="noopener"><span class="tile-title">VirusTotal</span><span class="tile-description" data-tv-short="Analisi file e URL. No dati riservati.">Analisi di file e URL; non inviare dati riservati.</span></a></li>
+        <li><a href="https://www.speedtest.net/" target="_blank" rel="noopener"><span class="tile-title">Speedtest</span><span class="tile-description" data-tv-short="Velocità e latenza Internet.">Misura velocità Internet, download, upload e latenza.</span></a></li>
       </ul>
       <p class="intro">Per documenti riservati, evita di caricare file su servizi esterni senza averne verificato le condizioni di riservatezza.</p>
     </section>

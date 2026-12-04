@@ -71,7 +71,7 @@ html.tv-silk body.pastel-directory .links{grid-template-columns:repeat(6,minmax(
 html.tv-silk body.pastel-directory .links li{aspect-ratio:1/1;min-height:0}
 html.tv-silk body.pastel-directory .links a{box-sizing:border-box;min-height:0;min-width:0;padding:10px;gap:6px;overflow:hidden}
 html.tv-silk body.pastel-directory .links .tile-title{font-size:40.8px;font-weight:700;line-height:1.12;flex-shrink:0;max-width:100%;overflow-wrap:normal;word-break:normal;hyphens:none}
-html.tv-silk body.pastel-directory .links .tile-description{font-size:22px;line-height:1.2;min-height:0;overflow:hidden;max-width:100%;overflow-wrap:normal;word-break:normal}
+html.tv-silk body.pastel-directory .links .tile-description{font-size:26px;line-height:1.2;min-height:0;overflow:hidden;max-width:100%;overflow-wrap:normal;word-break:normal}
 html.tv-silk body.pastel-directory .group>h2{font-size:1.725rem;font-weight:700;line-height:1.2}
 html.tv-silk body.pastel-directory .site-header h1{font-size:clamp(44.88px,5.1vw,61.2px)}
 html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-directory .intro{font-size:22px;line-height:1.2;max-width:none}
@@ -108,11 +108,11 @@ html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-direc
   }
   var target=Math.min(reference.parentElement.clientHeight/2,available(reference));
   if(target<=0)return;
-  var base=15.3;
-  for(var n=12;n<=40;n+=0.25){if(fits(reference,n,target))base=n;else break;}
+  var base=26;
   descriptions.forEach(function(el){
+   if(el.dataset.tvShort)el.textContent=el.dataset.tvShort;
    var size=base,limit=available(el);
-   while(size>10&&!fits(el,size,limit))size-=0.25;
+   while(size>20&&!fits(el,size,limit))size-=0.25;
    el.style.fontSize=size+'px';
   });
   document.querySelectorAll('.site-header p,.intro').forEach(function(el){el.style.fontSize=base+'px';});
@@ -137,49 +137,49 @@ html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-direc
     <section class="group" data-tone="0">
       <h2>Rai</h2>
       <ul class="links">
-        <li><a href="https://www.raiplaysound.it/" target="_blank" rel="noopener"><span class="tile-title">RaiPlay Sound</span><span class="tile-description">Dirette radio Rai, podcast e programmi da riascoltare.</span></a></li>
+        <li><a href="https://www.raiplaysound.it/" target="_blank" rel="noopener"><span class="tile-title">RaiPlay Sound</span><span class="tile-description" data-tv-short="Dirette Rai e podcast.">Dirette radio Rai, podcast e programmi da riascoltare.</span></a></li>
       </ul>
     </section>
     <section class="group" data-tone="1">
       <h2>Mediaset</h2>
       <ul class="links">
-        <li><a href="https://www.105.net/radio-105-diretta/" target="_blank" rel="noopener"><span class="tile-title">Radio 105</span><span class="tile-description">Successi contemporanei, intrattenimento e programmi in diretta.</span></a></li>
-        <li><a href="https://mediasetinfinity.mediaset.it/diretta/r101_b7871969_cER" target="_blank" rel="noopener"><span class="tile-title">R101</span><span class="tile-description">Musica pop italiana e internazionale, rubriche e intrattenimento.</span></a></li>
-        <li><a href="https://mediasetinfinity.mediaset.it/diretta/virginradio.it_cEW" target="_blank" rel="noopener"><span class="tile-title">Virgin Radio</span><span class="tile-description">Rock, classici, nuove uscite e approfondimenti sugli artisti.</span></a></li>
-        <li><a href="https://mediasetinfinity.mediaset.it/diretta/radiomontecarlo.net_cBB" target="_blank" rel="noopener"><span class="tile-title">Radio Monte Carlo</span><span class="tile-description">Pop internazionale, soul, rubriche e atmosfere eleganti.</span></a></li>
-        <li><a href="https://www.rmc2.net/webradio/rmc2/" target="_blank" rel="noopener"><span class="tile-title">MC2</span><span class="tile-description">Musica lounge ed elettronica per il relax.</span></a></li>
+        <li><a href="https://www.105.net/radio-105-diretta/" target="_blank" rel="noopener"><span class="tile-title">Radio 105</span><span class="tile-description" data-tv-short="Musica e intrattenimento.">Successi contemporanei, intrattenimento e programmi in diretta.</span></a></li>
+        <li><a href="https://mediasetinfinity.mediaset.it/diretta/r101_b7871969_cER" target="_blank" rel="noopener"><span class="tile-title">R101</span><span class="tile-description" data-tv-short="Pop italiano e internazionale.">Musica pop italiana e internazionale, rubriche e intrattenimento.</span></a></li>
+        <li><a href="https://mediasetinfinity.mediaset.it/diretta/virginradio.it_cEW" target="_blank" rel="noopener"><span class="tile-title">Virgin Radio</span><span class="tile-description" data-tv-short="Rock e nuove uscite.">Rock, classici, nuove uscite e approfondimenti sugli artisti.</span></a></li>
+        <li><a href="https://mediasetinfinity.mediaset.it/diretta/radiomontecarlo.net_cBB" target="_blank" rel="noopener"><span class="tile-title">Radio Monte Carlo</span><span class="tile-description" data-tv-short="Pop internazionale e soul.">Pop internazionale, soul, rubriche e atmosfere eleganti.</span></a></li>
+        <li><a href="https://www.rmc2.net/webradio/rmc2/" target="_blank" rel="noopener"><span class="tile-title">MC2</span><span class="tile-description" data-tv-short="Lounge ed elettronica.">Musica lounge ed elettronica per il relax.</span></a></li>
       </ul>
     </section>
     <section class="group" data-tone="2">
       <h2>Gruppo GEDI</h2>
       <ul class="links">
-        <li><a href="https://www.deejay.it/on-air/" target="_blank" rel="noopener"><span class="tile-title">Radio Deejay</span><span class="tile-description">Musica contemporanea, interviste e intrattenimento radiofonico.</span></a></li>
-        <li><a href="https://www.capital.it/on-air/" target="_blank" rel="noopener"><span class="tile-title">Radio Capital</span><span class="tile-description">Musica, informazione, cultura e approfondimenti.</span></a></li>
-        <li><a href="https://www.m2o.it/on-air/" target="_blank" rel="noopener"><span class="tile-title">m2o</span><span class="tile-description">Musica dance, elettronica e selezioni dei DJ.</span></a></li>
+        <li><a href="https://www.deejay.it/on-air/" target="_blank" rel="noopener"><span class="tile-title">Radio Deejay</span><span class="tile-description" data-tv-short="Musica e interviste.">Musica contemporanea, interviste e intrattenimento radiofonico.</span></a></li>
+        <li><a href="https://www.capital.it/on-air/" target="_blank" rel="noopener"><span class="tile-title">Radio Capital</span><span class="tile-description" data-tv-short="Musica e informazione.">Musica, informazione, cultura e approfondimenti.</span></a></li>
+        <li><a href="https://www.m2o.it/on-air/" target="_blank" rel="noopener"><span class="tile-title">m2o</span><span class="tile-description" data-tv-short="Dance ed elettronica.">Musica dance, elettronica e selezioni dei DJ.</span></a></li>
       </ul>
     </section>
     <section class="group" data-tone="3">
       <h2>Altre radio nazionali</h2>
       <ul class="links">
-        <li><a href="https://play.rtl.it/" target="_blank" rel="noopener"><span class="tile-title">RTL 102.5</span><span class="tile-description">Musica pop, notizie e intrattenimento in diretta.</span></a></li>
-        <li><a href="https://www.rds.it/" target="_blank" rel="noopener"><span class="tile-title">RDS</span><span class="tile-description">Successi musicali contemporanei, rubriche e intrattenimento.</span></a></li>
-        <li><a href="https://www.radioitalia.it/" target="_blank" rel="noopener"><span class="tile-title">Radio Italia</span><span class="tile-description">Musica italiana, interviste agli artisti e intrattenimento.</span></a></li>
-        <li><a href="https://kisskiss.it/diretta-kisskiss/" target="_blank" rel="noopener"><span class="tile-title">Radio Kiss Kiss</span><span class="tile-description">Successi musicali, spettacolo e programmi radiofonici.</span></a></li>
+        <li><a href="https://play.rtl.it/" target="_blank" rel="noopener"><span class="tile-title">RTL 102.5</span><span class="tile-description" data-tv-short="Musica pop e notizie.">Musica pop, notizie e intrattenimento in diretta.</span></a></li>
+        <li><a href="https://www.rds.it/" target="_blank" rel="noopener"><span class="tile-title">RDS</span><span class="tile-description" data-tv-short="Successi musicali.">Successi musicali contemporanei, rubriche e intrattenimento.</span></a></li>
+        <li><a href="https://www.radioitalia.it/" target="_blank" rel="noopener"><span class="tile-title">Radio Italia</span><span class="tile-description" data-tv-short="Musica italiana.">Musica italiana, interviste agli artisti e intrattenimento.</span></a></li>
+        <li><a href="https://kisskiss.it/diretta-kisskiss/" target="_blank" rel="noopener"><span class="tile-title">Radio Kiss Kiss</span><span class="tile-description" data-tv-short="Musica e spettacolo.">Successi musicali, spettacolo e programmi radiofonici.</span></a></li>
       </ul>
     </section>
     <section class="group" data-tone="4">
       <h2>Informazione</h2>
       <ul class="links">
-        <li><a href="https://www.radio24.ilsole24ore.com/" target="_blank" rel="noopener"><span class="tile-title">Radio 24</span><span class="tile-description">Attualità, economia, politica, interviste e approfondimenti.</span></a></li>
-        <li><a href="https://www.radioradicale.it/dirette" target="_blank" rel="noopener"><span class="tile-title">Radio Radicale</span><span class="tile-description">Dirette parlamentari, dibattiti e documentazione politica.</span></a></li>
-        <li><a href="https://giornaleradio.fm/" target="_blank" rel="noopener"><span class="tile-title">Giornale Radio</span><span class="tile-description">Notiziari e aggiornamenti italiani e internazionali.</span></a></li>
+        <li><a href="https://www.radio24.ilsole24ore.com/" target="_blank" rel="noopener"><span class="tile-title">Radio 24</span><span class="tile-description" data-tv-short="Economia e attualità.">Attualità, economia, politica, interviste e approfondimenti.</span></a></li>
+        <li><a href="https://www.radioradicale.it/dirette" target="_blank" rel="noopener"><span class="tile-title">Radio Radicale</span><span class="tile-description" data-tv-short="Parlamento e dibattiti.">Dirette parlamentari, dibattiti e documentazione politica.</span></a></li>
+        <li><a href="https://giornaleradio.fm/" target="_blank" rel="noopener"><span class="tile-title">Giornale Radio</span><span class="tile-description" data-tv-short="Notiziari italiani e internazionali.">Notiziari e aggiornamenti italiani e internazionali.</span></a></li>
       </ul>
     </section>
     <section class="group" data-tone="5">
       <h2>Jazz e lounge</h2>
       <ul class="links">
-        <li><a href="https://www.radioswissjazz.ch/it" target="_blank" rel="noopener"><span class="tile-title">Radio Swiss Jazz</span><span class="tile-description">Jazz, blues e soul in diretta dalla Svizzera.</span></a></li>
-        <li><a href="https://www.abc-lounge.com/radio/" target="_blank" rel="noopener"><span class="tile-title">ABC Lounge</span><span class="tile-description">Musica lounge, acustica e sonorità rilassanti.</span></a></li>
+        <li><a href="https://www.radioswissjazz.ch/it" target="_blank" rel="noopener"><span class="tile-title">Radio Swiss Jazz</span><span class="tile-description" data-tv-short="Jazz, blues e soul.">Jazz, blues e soul in diretta dalla Svizzera.</span></a></li>
+        <li><a href="https://www.abc-lounge.com/radio/" target="_blank" rel="noopener"><span class="tile-title">ABC Lounge</span><span class="tile-description" data-tv-short="Lounge e musica acustica.">Musica lounge, acustica e sonorità rilassanti.</span></a></li>
       </ul>
     </section>
     

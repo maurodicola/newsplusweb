@@ -71,7 +71,7 @@ html.tv-silk body.pastel-directory .links{grid-template-columns:repeat(6,minmax(
 html.tv-silk body.pastel-directory .links li{aspect-ratio:1/1;min-height:0}
 html.tv-silk body.pastel-directory .links a{box-sizing:border-box;min-height:0;min-width:0;padding:10px;gap:6px;overflow:hidden}
 html.tv-silk body.pastel-directory .links .tile-title{font-size:40.8px;font-weight:700;line-height:1.12;flex-shrink:0;max-width:100%;overflow-wrap:normal;word-break:normal;hyphens:none}
-html.tv-silk body.pastel-directory .links .tile-description{font-size:22px;line-height:1.2;min-height:0;overflow:hidden;max-width:100%;overflow-wrap:normal;word-break:normal}
+html.tv-silk body.pastel-directory .links .tile-description{font-size:26px;line-height:1.2;min-height:0;overflow:hidden;max-width:100%;overflow-wrap:normal;word-break:normal}
 html.tv-silk body.pastel-directory .group>h2{font-size:1.725rem;font-weight:700;line-height:1.2}
 html.tv-silk body.pastel-directory .site-header h1{font-size:clamp(44.88px,5.1vw,61.2px)}
 html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-directory .intro{font-size:22px;line-height:1.2;max-width:none}
@@ -108,11 +108,11 @@ html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-direc
   }
   var target=Math.min(reference.parentElement.clientHeight/2,available(reference));
   if(target<=0)return;
-  var base=15.3;
-  for(var n=12;n<=40;n+=0.25){if(fits(reference,n,target))base=n;else break;}
+  var base=26;
   descriptions.forEach(function(el){
+   if(el.dataset.tvShort)el.textContent=el.dataset.tvShort;
    var size=base,limit=available(el);
-   while(size>10&&!fits(el,size,limit))size-=0.25;
+   while(size>20&&!fits(el,size,limit))size-=0.25;
    el.style.fontSize=size+'px';
   });
   document.querySelectorAll('.site-header p,.intro').forEach(function(el){el.style.fontSize=base+'px';});
@@ -137,37 +137,37 @@ html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-direc
     <section class="group" data-tone="0">
       <h2>Nazionali</h2>
       <ul class="links">
-        <li><a href="https://www.corriere.it/" target="_blank" rel="noopener"><span class="tile-title">Corriere della Sera</span><span class="tile-description">Notizie nazionali e internazionali, politica, economia e cultura.</span></a></li>
-        <li><a href="https://www.repubblica.it/" target="_blank" rel="noopener"><span class="tile-title">la Repubblica</span><span class="tile-description">Attualità, cronaca, politica, cultura e opinioni.</span></a></li>
-        <li><a href="https://www.lastampa.it/" target="_blank" rel="noopener"><span class="tile-title">La Stampa</span><span class="tile-description">Notizie nazionali, reportage internazionali e cronaca locale.</span></a></li>
-        <li><a href="https://www.ilfattoquotidiano.it/" target="_blank" rel="noopener"><span class="tile-title">il Fatto Quotidiano</span><span class="tile-description">Politica, giustizia, inchieste e approfondimenti.</span></a></li>
-        <li><a href="https://www.ilgiornale.it/" target="_blank" rel="noopener"><span class="tile-title">il Giornale</span><span class="tile-description">Politica, economia, cronaca, cultura e commenti.</span></a></li>
-        <li><a href="https://www.avvenire.it/" target="_blank" rel="noopener"><span class="tile-title">Avvenire</span><span class="tile-description">Informazione di ispirazione cattolica, società, cultura ed etica.</span></a></li>
-        <li><a href="https://www.liberoquotidiano.it/" target="_blank" rel="noopener"><span class="tile-title">Libero</span><span class="tile-description">Politica, economia, cronaca e commenti di attualità.</span></a></li>
-        <li><a href="https://www.laverita.info/" target="_blank" rel="noopener"><span class="tile-title">La Verità</span><span class="tile-description">Politica, cronaca, inchieste e dibattito pubblico.</span></a></li>
+        <li><a href="https://www.corriere.it/" target="_blank" rel="noopener"><span class="tile-title">Corriere della Sera</span><span class="tile-description" data-tv-short="Notizie, politica ed economia.">Notizie nazionali e internazionali, politica, economia e cultura.</span></a></li>
+        <li><a href="https://www.repubblica.it/" target="_blank" rel="noopener"><span class="tile-title">la Repubblica</span><span class="tile-description" data-tv-short="Cronaca, politica e cultura.">Attualità, cronaca, politica, cultura e opinioni.</span></a></li>
+        <li><a href="https://www.lastampa.it/" target="_blank" rel="noopener"><span class="tile-title">La Stampa</span><span class="tile-description" data-tv-short="Notizie e reportage.">Notizie nazionali, reportage internazionali e cronaca locale.</span></a></li>
+        <li><a href="https://www.ilfattoquotidiano.it/" target="_blank" rel="noopener"><span class="tile-title">il Fatto Quotidiano</span><span class="tile-description" data-tv-short="Politica, giustizia e inchieste.">Politica, giustizia, inchieste e approfondimenti.</span></a></li>
+        <li><a href="https://www.ilgiornale.it/" target="_blank" rel="noopener"><span class="tile-title">il Giornale</span><span class="tile-description" data-tv-short="Politica, economia e cronaca.">Politica, economia, cronaca, cultura e commenti.</span></a></li>
+        <li><a href="https://www.avvenire.it/" target="_blank" rel="noopener"><span class="tile-title">Avvenire</span><span class="tile-description" data-tv-short="Società, cultura ed etica cattolica.">Informazione di ispirazione cattolica, società, cultura ed etica.</span></a></li>
+        <li><a href="https://www.liberoquotidiano.it/" target="_blank" rel="noopener"><span class="tile-title">Libero</span><span class="tile-description" data-tv-short="Politica e attualità.">Politica, economia, cronaca e commenti di attualità.</span></a></li>
+        <li><a href="https://www.laverita.info/" target="_blank" rel="noopener"><span class="tile-title">La Verità</span><span class="tile-description" data-tv-short="Cronaca e inchieste.">Politica, cronaca, inchieste e dibattito pubblico.</span></a></li>
       </ul>
     </section>
     <section class="group" data-tone="3">
       <h2>Economia</h2>
       <ul class="links">
-        <li><a href="https://www.ilsole24ore.com/" target="_blank" rel="noopener"><span class="tile-title">Il Sole 24 Ore</span><span class="tile-description">Economia, finanza, imprese, lavoro, fisco e normativa.</span></a></li>
-        <li><a href="https://www.italiaoggi.it/" target="_blank" rel="noopener"><span class="tile-title">ItaliaOggi</span><span class="tile-description">Economia, fisco e diritto per imprese e professionisti.</span></a></li>
+        <li><a href="https://www.ilsole24ore.com/" target="_blank" rel="noopener"><span class="tile-title">Il Sole 24 Ore</span><span class="tile-description" data-tv-short="Economia, finanza e lavoro.">Economia, finanza, imprese, lavoro, fisco e normativa.</span></a></li>
+        <li><a href="https://www.italiaoggi.it/" target="_blank" rel="noopener"><span class="tile-title">ItaliaOggi</span><span class="tile-description" data-tv-short="Fisco, economia e diritto.">Economia, fisco e diritto per imprese e professionisti.</span></a></li>
       </ul>
     </section>
     <section class="group" data-tone="1">
       <h2>Locali</h2>
       <ul class="links">
-        <li><a href="https://www.ilmessaggero.it/" target="_blank" rel="noopener"><span class="tile-title">Il Messaggero</span><span class="tile-description">Notizie nazionali e cronaca di Roma e del Lazio.</span></a></li>
-        <li><a href="https://www.ilmattino.it/" target="_blank" rel="noopener"><span class="tile-title">Il Mattino</span><span class="tile-description">Notizie nazionali, cronaca e cultura della Campania.</span></a></li>
-        <li><a href="https://www.ilrestodelcarlino.it/" target="_blank" rel="noopener"><span class="tile-title">il Resto del Carlino</span><span class="tile-description">Notizie nazionali e locali di Emilia-Romagna e Marche.</span></a></li>
+        <li><a href="https://www.ilmessaggero.it/" target="_blank" rel="noopener"><span class="tile-title">Il Messaggero</span><span class="tile-description" data-tv-short="Roma, Lazio e notizie nazionali.">Notizie nazionali e cronaca di Roma e del Lazio.</span></a></li>
+        <li><a href="https://www.ilmattino.it/" target="_blank" rel="noopener"><span class="tile-title">Il Mattino</span><span class="tile-description" data-tv-short="Campania e notizie nazionali.">Notizie nazionali, cronaca e cultura della Campania.</span></a></li>
+        <li><a href="https://www.ilrestodelcarlino.it/" target="_blank" rel="noopener"><span class="tile-title">il Resto del Carlino</span><span class="tile-description" data-tv-short="Emilia-Romagna e Marche.">Notizie nazionali e locali di Emilia-Romagna e Marche.</span></a></li>
       </ul>
     </section>
     <section class="group" data-tone="4">
       <h2>Sport</h2>
       <ul class="links">
-        <li><a href="https://www.gazzetta.it/" title="La Gazzetta dello Sport" target="_blank" rel="noopener"><span class="tile-title">La Gazzetta</span><span class="tile-description">Calcio, risultati, interviste e altre discipline sportive.</span></a></li>
-        <li><a href="https://www.corrieredellosport.it/" target="_blank" rel="noopener"><span class="tile-title">Corriere dello Sport</span><span class="tile-description">Calcio italiano e internazionale, risultati e altri sport.</span></a></li>
-        <li><a href="https://www.tuttosport.com/" target="_blank" rel="noopener"><span class="tile-title">Tuttosport</span><span class="tile-description">Calcio, calciomercato e competizioni sportive.</span></a></li>
+        <li><a href="https://www.gazzetta.it/" title="La Gazzetta dello Sport" target="_blank" rel="noopener"><span class="tile-title">La Gazzetta</span><span class="tile-description" data-tv-short="Calcio e altri sport.">Calcio, risultati, interviste e altre discipline sportive.</span></a></li>
+        <li><a href="https://www.corrieredellosport.it/" target="_blank" rel="noopener"><span class="tile-title">Corriere dello Sport</span><span class="tile-description" data-tv-short="Calcio e altri sport.">Calcio italiano e internazionale, risultati e altri sport.</span></a></li>
+        <li><a href="https://www.tuttosport.com/" target="_blank" rel="noopener"><span class="tile-title">Tuttosport</span><span class="tile-description" data-tv-short="Calcio e calciomercato.">Calcio, calciomercato e competizioni sportive.</span></a></li>
       </ul>
     </section>
     

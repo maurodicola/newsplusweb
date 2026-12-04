@@ -72,7 +72,7 @@ html.tv-silk body.pastel-directory .links{grid-template-columns:repeat(6,minmax(
 html.tv-silk body.pastel-directory .links li{aspect-ratio:1/1;min-height:0}
 html.tv-silk body.pastel-directory .links a{box-sizing:border-box;min-height:0;min-width:0;padding:10px;gap:6px;overflow:hidden}
 html.tv-silk body.pastel-directory .links .tile-title{font-size:40.8px;font-weight:700;line-height:1.12;flex-shrink:0;max-width:100%;overflow-wrap:normal;word-break:normal;hyphens:none}
-html.tv-silk body.pastel-directory .links .tile-description{font-size:22px;line-height:1.2;min-height:0;overflow:hidden;max-width:100%;overflow-wrap:normal;word-break:normal}
+html.tv-silk body.pastel-directory .links .tile-description{font-size:26px;line-height:1.2;min-height:0;overflow:hidden;max-width:100%;overflow-wrap:normal;word-break:normal}
 html.tv-silk body.pastel-directory .group>h2{font-size:1.725rem;font-weight:700;line-height:1.2}
 html.tv-silk body.pastel-directory .site-header h1{font-size:clamp(44.88px,5.1vw,61.2px)}
 html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-directory .intro{font-size:22px;line-height:1.2;max-width:none}
@@ -109,11 +109,11 @@ html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-direc
   }
   var target=Math.min(reference.parentElement.clientHeight/2,available(reference));
   if(target<=0)return;
-  var base=15.3;
-  for(var n=12;n<=40;n+=0.25){if(fits(reference,n,target))base=n;else break;}
+  var base=26;
   descriptions.forEach(function(el){
+   if(el.dataset.tvShort)el.textContent=el.dataset.tvShort;
    var size=base,limit=available(el);
-   while(size>10&&!fits(el,size,limit))size-=0.25;
+   while(size>20&&!fits(el,size,limit))size-=0.25;
    el.style.fontSize=size+'px';
   });
   document.querySelectorAll('.site-header p,.intro').forEach(function(el){el.style.fontSize=base+'px';});
@@ -138,16 +138,16 @@ html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-direc
     <section class="group" data-tone="0">
       <h2>Aggregatori</h2>
       <ul class="links">
-        <li><a href="https://news.google.com/home?hl=it&amp;gl=IT&amp;ceid=IT:it" target="_blank" rel="noopener"><span class="tile-title">Google News</span><span class="tile-description">Articoli da diverse testate per confrontare fonti e argomenti.</span></a></li>
-        <li><a href="https://www.msn.com/it-it/notizie" target="_blank" rel="noopener"><span class="tile-title">MSN Notizie</span><span class="tile-description">Notizie da diverse fonti: attualità, economia e sport.</span></a></li>
-        <li><a href="https://www.upday.com/it" target="_blank" rel="noopener"><span class="tile-title">upday</span><span class="tile-description">Aggregatore di aggiornamenti e articoli di diverse testate.</span></a></li>
+        <li><a href="https://news.google.com/home?hl=it&amp;gl=IT&amp;ceid=IT:it" target="_blank" rel="noopener"><span class="tile-title">Google News</span><span class="tile-description" data-tv-short="Notizie da diverse testate.">Articoli da diverse testate per confrontare fonti e argomenti.</span></a></li>
+        <li><a href="https://www.msn.com/it-it/notizie" target="_blank" rel="noopener"><span class="tile-title">MSN Notizie</span><span class="tile-description" data-tv-short="Attualità, economia e sport.">Notizie da diverse fonti: attualità, economia e sport.</span></a></li>
+        <li><a href="https://www.upday.com/it" target="_blank" rel="noopener"><span class="tile-title">upday</span><span class="tile-description" data-tv-short="Aggregatore di notizie.">Aggregatore di aggiornamenti e articoli di diverse testate.</span></a></li>
       </ul>
     </section>
     <section class="group" data-tone="3">
       <h2>Agenzie di stampa</h2>
       <ul class="links">
-        <li><a href="https://www.ansa.it/" target="_blank" rel="noopener"><span class="tile-title">ANSA</span><span class="tile-description">Agenzia di stampa: cronaca, politica, economia e mondo.</span></a></li>
-        <li><a href="https://www.adnkronos.com/" target="_blank" rel="noopener"><span class="tile-title">Adnkronos</span><span class="tile-description">Agenzia di stampa: attualità, economia, salute e società.</span></a></li>
+        <li><a href="https://www.ansa.it/" target="_blank" rel="noopener"><span class="tile-title">ANSA</span><span class="tile-description" data-tv-short="Agenzia di stampa.">Agenzia di stampa: cronaca, politica, economia e mondo.</span></a></li>
+        <li><a href="https://www.adnkronos.com/" target="_blank" rel="noopener"><span class="tile-title">Adnkronos</span><span class="tile-description" data-tv-short="Attualità, salute ed economia.">Agenzia di stampa: attualità, economia, salute e società.</span></a></li>
       </ul>
     </section>
     
