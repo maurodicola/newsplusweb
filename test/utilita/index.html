@@ -73,10 +73,11 @@ html.tv-silk body.pastel-directory .links{grid-template-columns:repeat(6,minmax(
 html.tv-silk body.pastel-directory .links li{aspect-ratio:1/1;min-height:0}
 html.tv-silk body.pastel-directory .links a{box-sizing:border-box;min-height:0;min-width:0;padding:10px;gap:6px;overflow:hidden}
 html.tv-silk body.pastel-directory .links .tile-title{font-size:40.8px;font-weight:700;line-height:1.12;flex-shrink:0;max-width:100%;overflow-wrap:normal;word-break:normal;hyphens:none}
-html.tv-silk body.pastel-directory .links .tile-description{font-size:26px;line-height:1.2;min-height:0;overflow:hidden;max-width:100%;overflow-wrap:normal;word-break:normal}
-html.tv-silk body.pastel-directory .group>h2{font-size:1.725rem;font-weight:700;line-height:1.2}
+html.tv-silk body.pastel-directory .links .tile-description{font-size:32px;line-height:1.2;min-height:0;overflow:hidden;max-width:100%;overflow-wrap:normal;word-break:normal}
+html.tv-silk body.pastel-directory .group>h2{font-size:2.15rem;font-weight:700;line-height:1.2;margin-bottom:12px}
+html.tv-silk body.pastel-directory .group{margin-top:32px}
 html.tv-silk body.pastel-directory .site-header h1{font-size:clamp(44.88px,5.1vw,61.2px)}
-html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-directory .intro{font-size:22px;line-height:1.2;max-width:none}
+html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-directory .intro{font-size:2.04rem;line-height:1.9;max-width:none}
 </style>
 <script>
 (function(){
@@ -110,14 +111,14 @@ html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-direc
   }
   var target=Math.min(reference.parentElement.clientHeight/2,available(reference));
   if(target<=0)return;
-  var base=26;
+  var base=32;
   descriptions.forEach(function(el){
    if(el.dataset.tvShort)el.textContent=el.dataset.tvShort;
    var size=base,limit=available(el);
-   while(size>20&&!fits(el,size,limit))size-=0.25;
+   while(size>28&&!fits(el,size,limit))size-=0.25;
    el.style.fontSize=size+'px';
   });
-  document.querySelectorAll('.site-header p,.intro').forEach(function(el){el.style.fontSize=base+'px';});
+  document.querySelectorAll('.site-header p,.intro').forEach(function(el){el.style.fontSize='2.04rem';});
 
  }
  window.addEventListener('resize',fit);
@@ -169,7 +170,7 @@ a.home-icon:hover,nav.article-nav-icons a:hover,a.home-icon:focus-visible,nav.ar
       <h2>Lingue e traduzioni</h2>
       <ul class="links">
         <li><a href="https://translate.google.it/" target="_blank" rel="noopener"><span class="tile-title">Google Traduttore</span><span class="tile-description" data-tv-short="Traduzione automatica.">Traduzione automatica di testi in numerose lingue.</span></a></li>
-        <li><a href="https://www.deepl.com/translator" target="_blank" rel="noopener"><span class="tile-title">DeepL</span><span class="tile-description" data-tv-short="Traduzione di testi e documenti.">Traduzione di testi e documenti con strumenti di riformulazione.</span></a></li>
+        <li><a href="https://www.deepl.com/translator" target="_blank" rel="noopener"><span class="tile-title">DeepL</span><span class="tile-description" data-tv-short="Traduzioni e documenti.">Traduzione di testi e documenti con strumenti di riformulazione.</span></a></li>
         <li><a href="https://www.wordreference.com/it/" target="_blank" rel="noopener"><span class="tile-title">WordReference</span><span class="tile-description" data-tv-short="Dizionari e forum linguistici.">Dizionari bilingui, esempi e forum linguistici.</span></a></li>
       </ul>
     </section>
@@ -185,7 +186,7 @@ a.home-icon:hover,nav.article-nav-icons a:hover,a.home-icon:focus-visible,nav.ar
       <h2>Documenti e informatica</h2>
       <ul class="links">
         <li><a href="https://tools.pdf24.org/it/" target="_blank" rel="noopener"><span class="tile-title">PDF24</span><span class="tile-description" data-tv-short="Strumenti per PDF.">Unire, dividere, comprimere e convertire PDF.</span></a></li>
-        <li><a href="https://www.virustotal.com/" target="_blank" rel="noopener"><span class="tile-title">VirusTotal</span><span class="tile-description" data-tv-short="Analisi file e URL. No dati riservati.">Analisi di file e URL; non inviare dati riservati.</span></a></li>
+        <li><a href="https://www.virustotal.com/" target="_blank" rel="noopener"><span class="tile-title">VirusTotal</span><span class="tile-description" data-tv-short="Analisi file e URL. No dati privati.">Analisi di file e URL; non inviare dati riservati.</span></a></li>
         <li><a href="https://www.speedtest.net/" target="_blank" rel="noopener"><span class="tile-title">Speedtest</span><span class="tile-description" data-tv-short="Velocità e latenza Internet.">Misura velocità Internet, download, upload e latenza.</span></a></li>
       </ul>
       <p class="intro">Per documenti riservati, evita di caricare file su servizi esterni senza averne verificato le condizioni di riservatezza.</p>

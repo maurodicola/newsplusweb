@@ -71,10 +71,11 @@ html.tv-silk body.pastel-directory .links{grid-template-columns:repeat(6,minmax(
 html.tv-silk body.pastel-directory .links li{aspect-ratio:1/1;min-height:0}
 html.tv-silk body.pastel-directory .links a{box-sizing:border-box;min-height:0;min-width:0;padding:10px;gap:6px;overflow:hidden}
 html.tv-silk body.pastel-directory .links .tile-title{font-size:40.8px;font-weight:700;line-height:1.12;flex-shrink:0;max-width:100%;overflow-wrap:normal;word-break:normal;hyphens:none}
-html.tv-silk body.pastel-directory .links .tile-description{font-size:26px;line-height:1.2;min-height:0;overflow:hidden;max-width:100%;overflow-wrap:normal;word-break:normal}
-html.tv-silk body.pastel-directory .group>h2{font-size:1.725rem;font-weight:700;line-height:1.2}
+html.tv-silk body.pastel-directory .links .tile-description{font-size:32px;line-height:1.2;min-height:0;overflow:hidden;max-width:100%;overflow-wrap:normal;word-break:normal}
+html.tv-silk body.pastel-directory .group>h2{font-size:2.15rem;font-weight:700;line-height:1.2;margin-bottom:12px}
+html.tv-silk body.pastel-directory .group{margin-top:32px}
 html.tv-silk body.pastel-directory .site-header h1{font-size:clamp(44.88px,5.1vw,61.2px)}
-html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-directory .intro{font-size:22px;line-height:1.2;max-width:none}
+html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-directory .intro{font-size:2.04rem;line-height:1.9;max-width:none}
 </style>
 <script>
 (function(){
@@ -108,14 +109,14 @@ html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-direc
   }
   var target=Math.min(reference.parentElement.clientHeight/2,available(reference));
   if(target<=0)return;
-  var base=26;
+  var base=32;
   descriptions.forEach(function(el){
    if(el.dataset.tvShort)el.textContent=el.dataset.tvShort;
    var size=base,limit=available(el);
-   while(size>20&&!fits(el,size,limit))size-=0.25;
+   while(size>28&&!fits(el,size,limit))size-=0.25;
    el.style.fontSize=size+'px';
   });
-  document.querySelectorAll('.site-header p,.intro').forEach(function(el){el.style.fontSize=base+'px';});
+  document.querySelectorAll('.site-header p,.intro').forEach(function(el){el.style.fontSize='2.04rem';});
 
  }
  window.addEventListener('resize',fit);
@@ -147,7 +148,7 @@ a.home-icon:hover,nav.article-nav-icons a:hover,a.home-icon:focus-visible,nav.ar
         <li><a href="https://www.lastampa.it/" target="_blank" rel="noopener"><span class="tile-title">La Stampa</span><span class="tile-description" data-tv-short="Notizie e reportage.">Notizie nazionali, reportage internazionali e cronaca locale.</span></a></li>
         <li><a href="https://www.ilfattoquotidiano.it/" target="_blank" rel="noopener"><span class="tile-title">il Fatto Quotidiano</span><span class="tile-description" data-tv-short="Politica, giustizia e inchieste.">Politica, giustizia, inchieste e approfondimenti.</span></a></li>
         <li><a href="https://www.ilgiornale.it/" target="_blank" rel="noopener"><span class="tile-title">il Giornale</span><span class="tile-description" data-tv-short="Politica, economia e cronaca.">Politica, economia, cronaca, cultura e commenti.</span></a></li>
-        <li><a href="https://www.avvenire.it/" target="_blank" rel="noopener"><span class="tile-title">Avvenire</span><span class="tile-description" data-tv-short="Società, cultura ed etica cattolica.">Informazione di ispirazione cattolica, società, cultura ed etica.</span></a></li>
+        <li><a href="https://www.avvenire.it/" target="_blank" rel="noopener"><span class="tile-title">Avvenire</span><span class="tile-description" data-tv-short="Società ed etica cattolica.">Informazione di ispirazione cattolica, società, cultura ed etica.</span></a></li>
         <li><a href="https://www.liberoquotidiano.it/" target="_blank" rel="noopener"><span class="tile-title">Libero</span><span class="tile-description" data-tv-short="Politica e attualità.">Politica, economia, cronaca e commenti di attualità.</span></a></li>
         <li><a href="https://www.laverita.info/" target="_blank" rel="noopener"><span class="tile-title">La Verità</span><span class="tile-description" data-tv-short="Cronaca e inchieste.">Politica, cronaca, inchieste e dibattito pubblico.</span></a></li>
       </ul>

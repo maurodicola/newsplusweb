@@ -73,10 +73,11 @@ html.tv-silk body.pastel-directory .links{grid-template-columns:repeat(6,minmax(
 html.tv-silk body.pastel-directory .links li{aspect-ratio:1/1;min-height:0}
 html.tv-silk body.pastel-directory .links a{box-sizing:border-box;min-height:0;min-width:0;padding:10px;gap:6px;overflow:hidden}
 html.tv-silk body.pastel-directory .links .tile-title{font-size:40.8px;font-weight:700;line-height:1.12;flex-shrink:0;max-width:100%;overflow-wrap:normal;word-break:normal;hyphens:none}
-html.tv-silk body.pastel-directory .links .tile-description{font-size:26px;line-height:1.2;min-height:0;overflow:hidden;max-width:100%;overflow-wrap:normal;word-break:normal}
-html.tv-silk body.pastel-directory .group>h2{font-size:1.725rem;font-weight:700;line-height:1.2}
+html.tv-silk body.pastel-directory .links .tile-description{font-size:32px;line-height:1.2;min-height:0;overflow:hidden;max-width:100%;overflow-wrap:normal;word-break:normal}
+html.tv-silk body.pastel-directory .group>h2{font-size:2.15rem;font-weight:700;line-height:1.2;margin-bottom:12px}
+html.tv-silk body.pastel-directory .group{margin-top:32px}
 html.tv-silk body.pastel-directory .site-header h1{font-size:clamp(44.88px,5.1vw,61.2px)}
-html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-directory .intro{font-size:22px;line-height:1.2;max-width:none}
+html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-directory .intro{font-size:2.04rem;line-height:1.9;max-width:none}
 </style>
 <script>
 (function(){
@@ -110,14 +111,14 @@ html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-direc
   }
   var target=Math.min(reference.parentElement.clientHeight/2,available(reference));
   if(target<=0)return;
-  var base=26;
+  var base=32;
   descriptions.forEach(function(el){
    if(el.dataset.tvShort)el.textContent=el.dataset.tvShort;
    var size=base,limit=available(el);
-   while(size>20&&!fits(el,size,limit))size-=0.25;
+   while(size>28&&!fits(el,size,limit))size-=0.25;
    el.style.fontSize=size+'px';
   });
-  document.querySelectorAll('.site-header p,.intro').forEach(function(el){el.style.fontSize=base+'px';});
+  document.querySelectorAll('.site-header p,.intro').forEach(function(el){el.style.fontSize='2.04rem';});
 
  }
  window.addEventListener('resize',fit);
@@ -145,12 +146,12 @@ a.home-icon:hover,nav.article-nav-icons a:hover,a.home-icon:focus-visible,nav.ar
     <section class="group" data-tone="0">
       <h2>Scienza e universo</h2>
       <ul class="links">
-        <li><a href="https://www.lescienze.it/" target="_blank" rel="noopener"><span class="tile-title">Le Scienze</span><span class="tile-description" data-tv-short="Fisica, biologia, medicina e tecnologia.">Divulgazione scientifica: fisica, biologia, medicina e tecnologia.</span></a></li>
-        <li><a href="https://www.focus.it/" target="_blank" rel="noopener"><span class="tile-title">Focus</span><span class="tile-description" data-tv-short="Scienza, natura, tecnologia e storia.">Scienza, natura, tecnologia e storia per tutti.</span></a></li>
+        <li><a href="https://www.lescienze.it/" target="_blank" rel="noopener"><span class="tile-title">Le Scienze</span><span class="tile-description" data-tv-short="Scienza e medicina.">Divulgazione scientifica: fisica, biologia, medicina e tecnologia.</span></a></li>
+        <li><a href="https://www.focus.it/" target="_blank" rel="noopener"><span class="tile-title">Focus</span><span class="tile-description" data-tv-short="Scienza e natura.">Scienza, natura, tecnologia e storia per tutti.</span></a></li>
         <li><a href="https://www.media.inaf.it/" target="_blank" rel="noopener"><span class="tile-title">INAF</span><span class="tile-description" data-tv-short="Stelle, galassie e pianeti.">Ricerca astronomica: stelle, galassie, pianeti e cosmo.</span></a></li>
         <li><a href="https://www.cnr.it/" target="_blank" rel="noopener"><span class="tile-title">CNR</span><span class="tile-description" data-tv-short="Ricerca pubblica italiana.">Ricerca pubblica italiana, progetti e aggiornamenti scientifici.</span></a></li>
-        <li><a href="https://www.nasa.gov/" target="_blank" rel="noopener"><span class="tile-title">NASA</span><span class="tile-description" data-tv-short="Missioni ed esplorazione spaziale.">Missioni spaziali, immagini dell'universo ed esplorazione planetaria.</span></a></li>
-        <li><a href="https://home.cern/" target="_blank" rel="noopener"><span class="tile-title">CERN</span><span class="tile-description" data-tv-short="Fisica delle particelle e materia.">Fisica delle particelle, esperimenti e scoperte sulla materia.</span></a></li>
+        <li><a href="https://www.nasa.gov/" target="_blank" rel="noopener"><span class="tile-title">NASA</span><span class="tile-description" data-tv-short="Esplorazione spaziale.">Missioni spaziali, immagini dell'universo ed esplorazione planetaria.</span></a></li>
+        <li><a href="https://home.cern/" target="_blank" rel="noopener"><span class="tile-title">CERN</span><span class="tile-description" data-tv-short="Fisica delle particelle.">Fisica delle particelle, esperimenti e scoperte sulla materia.</span></a></li>
       </ul>
     </section>
     <section class="group" data-tone="2">
@@ -161,14 +162,14 @@ a.home-icon:hover,nav.article-nav-icons a:hover,a.home-icon:focus-visible,nav.ar
         <li><a href="https://www.apa.org/" target="_blank" rel="noopener"><span class="tile-title">APA</span><span class="tile-description" data-tv-short="Ricerca e salute mentale.">Ricerca psicologica, professione e salute mentale.</span></a></li>
         <li><a href="https://www.psypost.org/" target="_blank" rel="noopener"><span class="tile-title">PsyPost</span><span class="tile-description" data-tv-short="Psicologia e comportamento.">Ricerche in inglese su psicologia, comportamento e neuroscienze.</span></a></li>
         <li><a href="https://neurosciencenews.com/" target="_blank" rel="noopener"><span class="tile-title">Neuroscience News</span><span class="tile-description" data-tv-short="Cervello e cognizione.">Ricerca in inglese su cervello, cognizione e comportamento.</span></a></li>
-        <li><a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener"><span class="tile-title">PubMed</span><span class="tile-description" data-tv-short="Studi e pubblicazioni biomediche.">Banca dati di studi biomedici e pubblicazioni scientifiche.</span></a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener"><span class="tile-title">PubMed</span><span class="tile-description" data-tv-short="Studi biomedici.">Banca dati di studi biomedici e pubblicazioni scientifiche.</span></a></li>
       </ul>
     </section>
     <section class="group" data-tone="4">
       <h2>Filosofia e pensiero</h2>
       <ul class="links">
         <li><a href="https://www.raicultura.it/filosofia/" target="_blank" rel="noopener"><span class="tile-title">Rai Filosofia</span><span class="tile-description" data-tv-short="Pensatori e idee filosofiche.">Video e approfondimenti sui pensatori e le idee filosofiche.</span></a></li>
-        <li><a href="https://plato.stanford.edu/" target="_blank" rel="noopener"><span class="tile-title">Stanford Philosophy</span><span class="tile-description" data-tv-short="Enciclopedia filosofica in inglese.">Enciclopedia accademica di filosofia in inglese.</span></a></li>
+        <li><a href="https://plato.stanford.edu/" target="_blank" rel="noopener"><span class="tile-title">Stanford Philosophy</span><span class="tile-description" data-tv-short="Filosofia in inglese.">Enciclopedia accademica di filosofia in inglese.</span></a></li>
         <li><a href="https://iep.utm.edu/" target="_blank" rel="noopener"><span class="tile-title">Internet Encyclopedia of Philosophy</span><span class="tile-description" data-tv-short="Filosofia in inglese.">Enciclopedia filosofica in inglese: pensatori e problemi teorici.</span></a></li>
       </ul>
     </section>
@@ -199,7 +200,7 @@ a.home-icon:hover,nav.article-nav-icons a:hover,a.home-icon:focus-visible,nav.ar
         <li><a href="https://www.britannica.com/" target="_blank" rel="noopener"><span class="tile-title">Britannica</span><span class="tile-description" data-tv-short="Enciclopedia in inglese.">Enciclopedia generalista in inglese.</span></a></li>
         <li><a href="https://liberliber.it/" target="_blank" rel="noopener"><span class="tile-title">Liber Liber</span><span class="tile-description" data-tv-short="Libri e audiolibri italiani.">Biblioteca digitale italiana di libri e audiolibri.</span></a></li>
         <li><a href="https://www.gutenberg.org/" target="_blank" rel="noopener"><span class="tile-title">Project Gutenberg</span><span class="tile-description" data-tv-short="Libri digitali.">Libri digitali, prevalentemente in pubblico dominio negli USA.</span></a></li>
-        <li><a href="https://archive.org/" target="_blank" rel="noopener"><span class="tile-title">Internet Archive</span><span class="tile-description" data-tv-short="Libri, media e archivi web.">Archivio di libri, media, software e pagine web storiche.</span></a></li>
+        <li><a href="https://archive.org/" target="_blank" rel="noopener"><span class="tile-title">Internet Archive</span><span class="tile-description" data-tv-short="Archivi digitali.">Archivio di libri, media, software e pagine web storiche.</span></a></li>
       </ul>
     </section>
     
