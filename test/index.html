@@ -104,8 +104,8 @@ html.tv-silk body.pastel-directory.home{margin:0;min-height:0;padding-bottom:0}
    var cs=getComputedStyle(body),avail=body.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-img.offsetHeight-h.offsetHeight-10;
    p.style.flexShrink='0';
    n=36;p.style.fontSize=n+'px';
-   while(n>30&&(p.scrollHeight>avail+1||p.scrollWidth>p.clientWidth+1)){n-=0.25;p.style.fontSize=n+'px';}
-   p.style.flexShrink='';
+   while(n>16&&(p.scrollHeight>avail+1||p.scrollWidth>p.clientWidth+1)){n-=0.25;p.style.fontSize=n+'px';}
+   p.style.flexShrink='0';
   });
  }
  document.addEventListener('DOMContentLoaded',fit);

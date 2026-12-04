@@ -114,7 +114,7 @@ html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-direc
   descriptions.forEach(function(el){
    if(el.dataset.tvShort)el.textContent=el.dataset.tvShort;
    var size=base,limit=available(el);
-   while(size>28&&!fits(el,size,limit))size-=0.25;
+   while(size>16&&!fits(el,size,limit))size-=0.25;
    el.style.fontSize=size+'px';
   });
   document.querySelectorAll('.site-header p,.intro').forEach(function(el){el.style.fontSize='2.04rem';});
