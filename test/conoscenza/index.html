@@ -72,11 +72,34 @@
 html.tv-silk body.pastel-directory .links{grid-template-columns:repeat(6,minmax(0,1fr))}
 html.tv-silk body.pastel-directory .links li{aspect-ratio:1/1;min-height:0}
 html.tv-silk body.pastel-directory .links a{box-sizing:border-box;min-height:0;min-width:0;padding:10px;gap:6px;overflow:hidden}
-html.tv-silk body.pastel-directory .links .tile-title{font-size:40.8px;font-weight:700;line-height:1.12;flex-shrink:0;overflow-wrap:anywhere}
-html.tv-silk body.pastel-directory .links .tile-description{font-size:30.6px;line-height:1.2;min-height:0;overflow:hidden}
+html.tv-silk body.pastel-directory .links .tile-title{font-size:40.8px;font-weight:700;line-height:1.12;flex-shrink:0;max-width:100%;overflow-wrap:normal;word-break:normal;hyphens:none}
+html.tv-silk body.pastel-directory .links .tile-description{font-size:15.3px;line-height:1.2;min-height:0;overflow:hidden}
 html.tv-silk body.pastel-directory .site-header h1{font-size:clamp(44.88px,5.1vw,61.2px)}
-html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-directory .intro{font-size:30.6px;line-height:1.2;max-width:none}
+html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-directory .intro{font-size:15.3px;line-height:1.2;max-width:none}
 </style>
+<script>
+(function(){
+ if(!document.documentElement.classList.contains('tv-silk'))return;
+ function fit(){
+  var canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+  if(!ctx)return;
+  document.querySelectorAll('.links .tile-title').forEach(function(el){
+   el.style.fontSize='40.8px';
+   var a=el.parentElement,cs=getComputedStyle(a),w=a.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+   if(w<=0)return;
+   var style=getComputedStyle(el),size=40.8,words=el.textContent.trim().split(/\s+/);
+   ctx.font=style.fontWeight+' '+size+'px '+style.fontFamily;
+   var longest=Math.max.apply(null,words.map(function(word){return ctx.measureText(word).width;}));
+   if(longest>w-2)size=Math.min(size,(w-2)/longest*size);
+   el.style.fontSize=Math.floor(size*10)/10+'px';
+  });
+ }
+ window.addEventListener('resize',fit);
+ window.addEventListener('pageshow',fit);
+ document.addEventListener('DOMContentLoaded',fit);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
+</script>
 </head>
 <body class="pastel-directory">
   <header class="site-header">
