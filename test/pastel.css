@@ -46,6 +46,8 @@ body.pastel-directory .site-header{padding-bottom:8px}
 body.pastel-directory main>.group:first-of-type{margin-top:0}
 /* TEST: 20px in più tra il paragrafo introduttivo e la prima sezione. */
 body.pastel-directory main>.intro + .group{margin-top:20px}
+/* Pagine senza introduzione nel main: stessa distanza dopo la descrizione nell'header. */
+body.pastel-directory:not(.home) main>.group:first-child{margin-top:20px}
 body.pastel-directory .group>h2{margin-bottom:8px}
 body.pastel-directory .group{margin-top:20px}
 body.pastel-directory .site-header p{margin-bottom:0}
