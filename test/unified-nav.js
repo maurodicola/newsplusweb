@@ -26,6 +26,7 @@ function apply(dark){document.documentElement.classList.toggle('newsplus-test-da
 let dark=false;try{dark=localStorage.getItem(storage)==='dark'}catch(e){}
 apply(dark);
 theme.addEventListener('click',()=>apply(!document.documentElement.classList.contains('newsplus-test-dark')));
+const top=document.querySelector('.back-to-top');if(top){top.addEventListener('click',()=>{nav.querySelector('.test-unified-control')?.focus({preventScroll:true});});}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
