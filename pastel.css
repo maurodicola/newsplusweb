@@ -1,0 +1,124 @@
+/* Tema pastello TEST: regole isolate dalle pagine di produzione. */
+body.pastel-directory{color-scheme:light;--bg:#faf9f6;--surface:#fff;--text:#30343b;--muted:#595b56;--accent:#454545;--border:#deded8;--shadow:none}
+
+.pastel-directory:not(.home) main{padding-bottom:1.5rem}
+.pastel-directory .group{margin-top:1.3rem;--tile:#dce8f5;--ink:#305580}
+.pastel-directory [data-tone="1"],.pastel-directory.home .card:nth-child(6n+2){--tile:#f3e3d3;--ink:#805333}
+.pastel-directory [data-tone="2"],.pastel-directory.home .card:nth-child(6n+3){--tile:#e8e0f0;--ink:#695180}
+.pastel-directory [data-tone="3"],.pastel-directory.home .card:nth-child(6n+4){--tile:#dcebe0;--ink:#365f45}
+.pastel-directory [data-tone="4"],.pastel-directory.home .card:nth-child(6n+5){--tile:#f5edcb;--ink:#786522}
+.pastel-directory [data-tone="5"],.pastel-directory.home .card:nth-child(6n+6){--tile:#eedde2;--ink:#854f60}
+.pastel-directory .group>h2{color:var(--ink);border:0;padding:0;margin-bottom:.6rem}
+.pastel-directory .links{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:.75rem}
+.pastel-directory .links li{min-width:0;display:flex}
+.pastel-directory .links a{display:flex;flex:1;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.45rem;min-height:145px;background:var(--tile);color:var(--ink);border:0;border-radius:8px;white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.4;padding:1rem;transition:none}
+.pastel-directory .links .tile-title{font-size:1.1rem;font-weight:700}
+.pastel-directory .links .tile-description{font-size:.92rem;font-weight:400;line-height:1.45}
+.pastel-directory .writing,.pastel-directory .card{background:var(--tile,#dce8f5);color:var(--ink,#305580);border:0;box-shadow:none}
+.pastel-directory .writing h3,.pastel-directory .card-body h2,.pastel-directory .card-body p,.pastel-directory .writing .meta{color:inherit}
+.pastel-directory .links a:hover,.pastel-directory .links a:focus-visible,.pastel-directory .writing:hover,.pastel-directory .card:hover,.pastel-directory .writing:focus-visible,.pastel-directory .card:focus-visible{transform:none;box-shadow:none;outline:3px solid currentColor;outline-offset:2px}
+.pastel-directory .to-top a{display:inline-block;background:#eaeae6;border-radius:8px;padding:.5rem 1rem}
+@media(max-width:600px){.pastel-directory .links{grid-template-columns:1fr}.pastel-directory .links a{min-height:0;padding:.85rem}}
+@media(min-width:601px) and (max-width:800px){.pastel-directory .links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* TEST: geometria comune per tutte le directory e la Home. */
+body.pastel-directory .site-header,body.pastel-directory main{width:100%;max-width:1152px;margin-left:auto;margin-right:auto;padding-left:16px;padding-right:16px}
+body.pastel-directory .site-header{padding-top:24px;padding-bottom:16px;text-align:left}
+body.pastel-directory .site-header h1{font-size:clamp(1.65rem,3vw,2.25rem);line-height:1.2;color:var(--text)}
+body.pastel-directory .site-header p{font-size:1rem;line-height:1.5;margin-top:.5rem}
+body.pastel-directory .test-header-row{display:flex;align-items:center;justify-content:space-between}
+body.pastel-directory .site-header .home-icon{margin:0;flex-shrink:0}
+body.pastel-directory .links,body.pastel-directory.home .cards-4{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+body.pastel-directory .links a,body.pastel-directory.home .card{min-height:165px;border-radius:8px;text-align:left}
+body.pastel-directory .links a{padding:18px;gap:.45rem}
+body.pastel-directory.home .card{align-items:flex-start}
+body.pastel-directory.home .card-body{padding:18px}
+body.pastel-directory .links .tile-title,body.pastel-directory.home .card-body h2{font-size:1.25rem;line-height:1.25;font-weight:700}
+body.pastel-directory .links .tile-description,body.pastel-directory.home .card-body p{font-size:.95rem;line-height:1.5}
+body.pastel-directory .cards:not(.cards-4){grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+body.pastel-directory.home .card:nth-child(8){--tile:#eaeae6;--ink:#454545}
+@media(max-width:850px){body.pastel-directory .links,body.pastel-directory.home .cards-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){body.pastel-directory .links,body.pastel-directory.home .cards-4{grid-template-columns:1fr}body.pastel-directory .links a,body.pastel-directory.home .card{min-height:0}}
+
+/* Allineamento esatto: stesso contenitore e stesso padding per header e main. */
+body.pastel-directory .site-header,body.pastel-directory main{box-sizing:border-box;width:100%;max-width:1152px;padding-inline:16px;margin-inline:auto}
+body.pastel-directory .site-header{padding-bottom:8px}
+body.pastel-directory main>.group:first-of-type{margin-top:0}
+/* TEST: 20px in più tra il paragrafo introduttivo e la prima sezione. */
+body.pastel-directory main>.intro + .group{margin-top:20px}
+/* Pagine senza introduzione nel main: stessa distanza dopo la descrizione nell'header. */
+body.pastel-directory:not(.home) main>.group:first-child{margin-top:20px}
+body.pastel-directory .group>h2{margin-bottom:8px}
+body.pastel-directory .group{margin-top:20px}
+body.pastel-directory .site-header p{margin-bottom:0}
+
+/* Griglia responsive: 1 / 2 / 3 / 4 / 6 colonne. Home e opere illustrate conservano la propria struttura. */
+body.pastel-directory .site-header,body.pastel-directory main{max-width:1600px}
+body.pastel-directory .links{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(min-width:1200px){body.pastel-directory .links{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:601px) and (max-width:850px){body.pastel-directory .links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:361px) and (max-width:600px){body.pastel-directory .links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){body.pastel-directory .links{grid-template-columns:1fr}}
+
+@media(min-width:1200px){body.pastel-directory .links li{aspect-ratio:1/1;min-height:0}body.pastel-directory .links a{box-sizing:border-box;min-height:0;min-width:0;padding:16px;gap:.45rem}body.pastel-directory .links .tile-title{font-size:1.15rem;overflow-wrap:anywhere}body.pastel-directory .links .tile-description{font-size:.9rem;line-height:1.4}}
+
+/* Editorial TEST theme */
+html body.pastel-directory{--bg:#f5f3ee;--surface:#e7e4db;--text:#182524;--muted:#48534d;--accent:#b84d32;--border:#d6d5cd;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+html body.pastel-directory .site-header,html body.pastel-directory main{max-width:1160px;padding-inline:32px}
+html body.pastel-directory .site-header{padding-top:24px;padding-bottom:20px;border-bottom:1px solid var(--border);background:transparent}
+html body.pastel-directory .site-header h1{font:normal clamp(42px,6vw,79px)/1.03 Georgia,serif;letter-spacing:-2px;color:var(--text)}
+html body.pastel-directory .group{--tile:#e7e4db;--ink:#182524;margin-top:24px}
+html body.pastel-directory .group[data-tone="0"]{--tile:#244744;--ink:#fff}
+html body.pastel-directory .group[data-tone="1"]{--tile:#e9d9c4;--ink:#182524}
+html body.pastel-directory .group[data-tone="2"]{--tile:#e8e0df;--ink:#182524}
+html body.pastel-directory .group[data-tone="3"]{--tile:#dce3dc;--ink:#182524}
+html body.pastel-directory .group[data-tone="4"]{--tile:#e9d9c4;--ink:#182524}
+html body.pastel-directory .group[data-tone="5"]{--tile:#e8e0df;--ink:#182524}
+html body.pastel-directory .group>h2{font:normal 30px/1.1 Georgia,serif;color:var(--text);margin-bottom:12px}
+html body.pastel-directory .links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch;grid-auto-flow:row}
+html body.pastel-directory .links li{aspect-ratio:auto;grid-area:auto;min-height:0;min-width:0}
+html body.pastel-directory .links a,html body.pastel-directory .writing{grid-area:auto;border:1px solid transparent;border-radius:0;min-height:130px;height:100%;padding:20px;justify-content:flex-start;align-items:flex-start;gap:6px;text-align:left;background:var(--tile);color:var(--ink)}
+html body.pastel-directory .links .tile-title,html body.pastel-directory .writing h3{font:normal 26px/1.1 Georgia,serif;color:inherit;margin:0}
+html body.pastel-directory .links .tile-description,html body.pastel-directory .writing p{font:14px/1.35 system-ui,sans-serif;color:inherit;margin:0}
+html body.pastel-directory .links a:hover,html body.pastel-directory .writing:hover{transform:translateY(-3px);outline:2px solid var(--accent)}
+html body.pastel-directory .site-footer{background:transparent;color:var(--text);border-top:1px solid var(--border)}
+html.tv-silk body.pastel-directory .links{grid-template-columns:repeat(6,minmax(0,1fr))}
+html.tv-silk body.pastel-directory .links .tile-title{font-size:clamp(22px,2.6vw,38px)!important}
+html.tv-silk body.pastel-directory .links .tile-description{font-size:clamp(15px,1.6vw,24px)!important}
+@media(max-width:700px){html body.pastel-directory .site-header,html body.pastel-directory main{padding-inline:18px}html body.pastel-directory .links,html.tv-silk body.pastel-directory .links{grid-template-columns:repeat(2,minmax(0,1fr))}html body.pastel-directory .links a{padding:16px;min-height:125px}}
+@media(max-width:360px){html body.pastel-directory .links,html.tv-silk body.pastel-directory .links{grid-template-columns:1fr}}
+
+/* Modalità notte persistente, limitata all'area TEST. */
+html.newsplus-test-dark{color-scheme:dark;background:#172321}
+html.newsplus-test-dark body.pastel-directory{color-scheme:dark;--bg:#172321;--surface:#30413d;--text:#f1efe7;--muted:#c2cfc6;--accent:#e3a18e;--border:#48534d;background:var(--bg);color:var(--text)}
+html.newsplus-test-dark body.pastel-directory .group{--tile:#304640;--ink:#f1efe7}
+html.newsplus-test-dark body.pastel-directory [data-tone="1"],html.newsplus-test-dark body.pastel-directory .card:nth-child(6n+2){--tile:#453b32;--ink:#f4e5d6}
+html.newsplus-test-dark body.pastel-directory [data-tone="2"],html.newsplus-test-dark body.pastel-directory .card:nth-child(6n+3){--tile:#3d3548;--ink:#ede1f5}
+html.newsplus-test-dark body.pastel-directory [data-tone="3"],html.newsplus-test-dark body.pastel-directory .card:nth-child(6n+4){--tile:#30483b;--ink:#e0f3e5}
+html.newsplus-test-dark body.pastel-directory [data-tone="4"],html.newsplus-test-dark body.pastel-directory .card:nth-child(6n+5){--tile:#48432e;--ink:#f3eac7}
+html.newsplus-test-dark body.pastel-directory [data-tone="5"],html.newsplus-test-dark body.pastel-directory .card:nth-child(6n+6){--tile:#493641;--ink:#f6e1eb}
+html.newsplus-test-dark body.pastel-directory .home-icon,html.newsplus-test-dark body.pastel-directory .to-top a{background:#30413d;color:#f1efe7}
+
+/* Correzione specificità: le regole editoriali html body .group prevalevano sul tema notte. */
+html.newsplus-test-dark body.pastel-directory .group{--tile:#304640;--ink:#f1efe7}
+html.newsplus-test-dark body.pastel-directory .group[data-tone="0"]{--tile:#244744;--ink:#fff}
+html.newsplus-test-dark body.pastel-directory .group[data-tone="1"]{--tile:#453b32;--ink:#f4e5d6}
+html.newsplus-test-dark body.pastel-directory .group[data-tone="2"]{--tile:#3d3548;--ink:#ede1f5}
+html.newsplus-test-dark body.pastel-directory .group[data-tone="3"]{--tile:#30483b;--ink:#e0f3e5}
+html.newsplus-test-dark body.pastel-directory .group[data-tone="4"]{--tile:#48432e;--ink:#f3eac7}
+html.newsplus-test-dark body.pastel-directory .group[data-tone="5"]{--tile:#493641;--ink:#f6e1eb}
+html.newsplus-test-dark body.pastel-directory .site-header p,html.newsplus-test-dark body.pastel-directory .intro{color:var(--muted)}
+
+/* TEST: comandi di navigazione uniformi nelle intestazioni editoriali. */
+html body.pastel-directory .test-header-row{display:flex;align-items:center;gap:10px}
+html body.pastel-directory .test-header-row h1{margin-right:auto;min-width:0}
+html body.pastel-directory .test-header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+html body.pastel-directory .test-header-actions .test-nav-control{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;min-width:42px;padding:0;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);font:23px/1 system-ui,sans-serif;text-decoration:none;cursor:pointer}
+html body.pastel-directory .test-header-actions .test-nav-control svg{width:23px;height:23px}
+html body.pastel-directory .test-header-actions .test-nav-control:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@media(max-width:480px){html body.pastel-directory .test-header-actions{gap:5px}html body.pastel-directory .test-header-actions .test-nav-control{width:36px;height:36px;min-width:36px}}
+
+/* TEST: Home identico ai pulsanti freccia e tema, anche con vecchi stili TV/Silk. */
+html body.pastel-directory .test-header-actions>a.home-icon.test-nav-control{box-sizing:border-box!important;display:inline-flex!important;width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;margin:0!important;border:1px solid var(--border)!important;border-radius:6px!important;background:var(--surface)!important;color:var(--text)!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important}
+html body.pastel-directory .test-header-actions>a.home-icon.test-nav-control svg{width:23px!important;height:23px!important;stroke:currentColor!important;opacity:1!important}
+@media(max-width:480px){html body.pastel-directory .test-header-actions>a.home-icon.test-nav-control{width:36px!important;height:36px!important;min-width:36px!important}}

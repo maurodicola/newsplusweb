@@ -1,0 +1,36 @@
+/* Navigazione condivisa News+ Web TEST (home esclusa). */
+.test-unified-nav{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.test-unified-nav .test-unified-control{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;margin:0!important;padding:0!important;border:1px solid #48534d!important;border-radius:6px!important;background:#e7e4db!important;color:#182524!important;text-decoration:none!important;cursor:pointer!important;line-height:1!important;box-shadow:none!important;opacity:1!important}
+.test-unified-nav .test-unified-control svg{display:block!important;width:23px!important;height:23px!important;stroke:currentColor!important;fill:none!important;opacity:1!important}
+.test-unified-nav .test-unified-control:focus-visible{outline:3px solid currentColor!important;outline-offset:2px!important}
+html.newsplus-test-dark .test-unified-nav .test-unified-control,body.dark .test-unified-nav .test-unified-control{background:#30413d!important;color:#f1efe7!important;border-color:#48534d!important}
+body .test-header-actions.test-unified-nav{gap:8px}
+body .article-header .test-unified-nav{justify-content:flex-end;margin-bottom:20px}
+body .editorial-bar #editorial-theme{display:none!important}
+body header:has(>h1) .test-unified-nav{margin-left:auto}
+@media(max-width:480px){.test-unified-nav{gap:5px}.test-unified-nav .test-unified-control{flex-basis:36px!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important}}
+
+/* Stile finale: i tre comandi adottano l'aspetto pastello di Radio, anche in TV. */
+html body .test-unified-nav>.test-unified-control,
+html body>header .test-unified-nav>.test-unified-control,
+html.tv-silk body>header .test-unified-nav>.test-unified-control{
+  box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
+  max-width:42px!important;max-height:42px!important;margin:0!important;padding:0!important;
+  border:1px solid #deded8!important;border-radius:6px!important;background:#e7e4db!important;color:#182524!important;
+  box-shadow:none!important;text-decoration:none!important;transform:none!important;
+}
+html body .test-unified-nav>.test-unified-control svg,
+html.tv-silk body>header .test-unified-nav>.test-unified-control svg{
+  width:23px!important;height:23px!important;min-width:23px!important;min-height:23px!important;
+  max-width:23px!important;max-height:23px!important;flex:0 0 23px!important;stroke:currentColor!important;fill:none!important;
+}
+html.newsplus-test-dark body .test-unified-nav>.test-unified-control,
+html.newsplus-test-dark body>header .test-unified-nav>.test-unified-control{
+  background:#30413d!important;color:#f1efe7!important;border-color:#48534d!important;
+}
+@media(max-width:480px){
+ html body .test-unified-nav>.test-unified-control,html body>header .test-unified-nav>.test-unified-control,
+ html.tv-silk body>header .test-unified-nav>.test-unified-control{
+ flex-basis:36px!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;max-width:36px!important;max-height:36px!important}
+}

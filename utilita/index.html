@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
-<head>
+<head><script>try{if(localStorage.getItem('newsplus-test-theme')==='dark')document.documentElement.classList.add('newsplus-test-dark')}catch(e){}</script>
+  
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Utilità - news+ web</title>
@@ -11,94 +12,190 @@
   <meta property="og:url" content="https://maurodicola.github.io/newsplusweb/utilita/">
   <meta property="og:title" content="Utilità - news+ web">
   <meta property="og:description" content="Web app e strumenti pratici per la vita quotidiana.">
-  <meta property="og:image" content="https://maurodicola.github.io/newsplusweb/assets/img/og-image.png">
+  <meta property="og:image" content="https://maurodicola.github.io/newsplusweb/assets/img/og-editorial.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="news+ web: le otto sezioni del sito, da TV e Radio a Scritti e Facebook">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  
+  
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/inapp.js" defer></script>
-  <style>.links a { white-space: normal; overflow-wrap: anywhere; height: 100%; }</style>
-</head>
-<body>
+  <style>.links a { white-space: normal; overflow-wrap: anywhere; height: 100%; }
+/* TEST: aspetto del pulsante Torna su identico a TV Facile; visibilità gestita da is-visible */
+.back-to-top{position:fixed!important;right:12px!important;bottom:10px!important;z-index:10100!important;display:none!important;padding:0!important;border:1px solid rgba(255,255,255,.5)!important;border-radius:4px!important;background:rgba(0,0,0,.5)!important;cursor:pointer;overflow:hidden}
+.back-to-top.is-visible{display:block!important}
+.back-to-top span{display:block!important;width:42px!important;height:42px!important;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAMAAAAM7l6QAAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAABmUExURQAAAP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////5WfaagAAAAhdFJOUwCNiZgQzB2E+vF9up/A0OpNdAWUawZoXLTHMfTkPzUXRrNwbC0AAAB0SURBVCjP7dJJDoMwDAVQA4WEhKllaJn5978kLkIVUQML2PJXtp7tlYnuXM3D898H+gFktasa3xR2HWMgTSTwtGngA21GEe8ru4YZUemxiz9NWKelzNndl8l8M+3X2uFJ1+Qa3fBrBKBNVnGz6YR07h85nxmEZAcBhovpBwAAAABJRU5ErkJggg==) center center repeat-y!important;opacity:.5!important;font-size:0!important}
+.back-to-top:hover span,.back-to-top:focus-visible span{opacity:1!important}
+@media(min-width:768px){.back-to-top{right:62px!important;bottom:60px!important}.back-to-top span{width:30px!important;height:30px!important}}
+
+</style><style>html.tv-silk body.pastel-directory .site-header p{line-height:1.55}html.tv-silk body.pastel-directory main > .intro{display:none}html.tv-silk body.pastel-directory main > .intro + .group{margin-top:20px}</style>
+  <link rel="stylesheet" href="../pastel.css">
+<style>    .back-to-top {
+      position: fixed;
+      right: 12px;
+      bottom: 10px;
+      z-index: 10100;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, .5);
+      border-radius: 4px;
+      background: rgba(0, 0, 0, .5);
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .back-to-top[hidden] { display: none; }
+    .back-to-top span {
+      display: block;
+      width: 42px;
+      height: 42px;
+      background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAMAAAAM7l6QAAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAABmUExURQAAAP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////5WfaagAAAAhdFJOUwCNiZgQzB2E+vF9up/A0OpNdAWUawZoXLTHMfTkPzUXRrNwbC0AAAB0SURBVCjP7dJJDoMwDAVQA4WEhKllaJn5978kLkIVUQML2PJXtp7tlYnuXM3D898H+gFktasa3xR2HWMgTSTwtGngA21GEe8ru4YZUemxiz9NWKelzNndl8l8M+3X2uFJ1+Qa3fBrBKBNVnGz6YR07h85nxmEZAcBhovpBwAAAABJRU5ErkJggg==) center center repeat-y;
+      opacity: .5;
+    }
+    .back-to-top:hover span, .back-to-top:focus-visible span { opacity: 1; }
+    @media (min-width: 768px) {
+      .back-to-top { right: 62px; bottom: 60px; }
+      .back-to-top span { width: 30px; height: 30px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .back-to-top:hover span {
+        background-position-y: -84px;
+        transition: background-position-y 1s cubic-bezier(.35,.75,.59,.93);
+      }
+    }
+    @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+      .back-to-top:hover span { background-position-y: -60px; }
+    }
+.home-icon{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;padding:10px;border-radius:8px;background:#eaeae6;color:#454545;text-decoration:none;margin-right:.5rem}.home-icon:focus-visible{outline:3px solid currentColor;outline-offset:3px}.back-to-top:focus-visible{outline:3px solid #777;outline-offset:3px}.pastel-directory .links .tile-description{text-align:left}.pastel-directory .site-header{text-align:left}.pastel-directory .site-header p{text-align:left}.test-header-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%}.test-header-row h1{margin:0;text-align:left}.test-header-row .home-icon{flex-shrink:0;margin:0}.pastel-directory .intro{text-align:left}
+</style><script>if (/Silk\//i.test(navigator.userAgent)) document.documentElement.classList.add('tv-silk');</script><style>html.tv-silk.editorial-initializing body{visibility:hidden}</style><script>if(document.documentElement.classList.contains('tv-silk')){document.documentElement.classList.add('editorial-initializing');setTimeout(()=>document.documentElement.classList.remove('editorial-initializing'),1200)}</script>
+<style>
+html.tv-silk body.pastel-directory .links{grid-template-columns:repeat(6,minmax(0,1fr))}
+html.tv-silk body.pastel-directory .links li{aspect-ratio:1/1;min-height:0}
+html.tv-silk body.pastel-directory .links a{box-sizing:border-box;min-height:0;min-width:0;padding:10px;gap:6px;overflow:hidden}
+html.tv-silk body.pastel-directory .links .tile-title{font-size:40.8px;font-weight:700;line-height:1.12;flex-shrink:0;max-width:100%;overflow-wrap:normal;word-break:normal;hyphens:none}
+html.tv-silk body.pastel-directory .links .tile-description{font-size:32px;line-height:1.2;min-height:0;overflow:hidden;max-width:100%;overflow-wrap:normal;word-break:normal}
+html.tv-silk body.pastel-directory .group>h2{font-size:2.15rem;font-weight:700;line-height:1.2;margin-bottom:12px}
+html.tv-silk body.pastel-directory .group{margin-top:32px}
+html.tv-silk body.pastel-directory .site-header h1{font-size:clamp(44.88px,5.1vw,61.2px)}
+html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-directory .intro{font-size:2.04rem;line-height:1.55;max-width:none}
+</style>
+<script>
+(function(){
+ if(!document.documentElement.classList.contains('tv-silk'))return;
+ function fit(){
+  var canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+  if(!ctx)return;
+  document.querySelectorAll('.links .tile-title').forEach(function(el){
+   el.style.fontSize='40.8px';
+   var a=el.parentElement,cs=getComputedStyle(a),w=a.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+   if(w<=0)return;
+   var style=getComputedStyle(el),size=40.8,words=el.textContent.trim().split(/\s+/);
+   ctx.font=style.fontWeight+' '+size+'px '+style.fontFamily;
+   var longest=Math.max.apply(null,words.map(function(word){return ctx.measureText(word).width;}));
+   if(longest>w-2)size=Math.min(size,(w-2)/longest*size);
+   el.style.fontSize=Math.floor(size*10)/10+'px';
+  });
+  var descriptions=Array.from(document.querySelectorAll('.links .tile-description'));
+  var reference=descriptions.find(function(el){return el.previousElementSibling.textContent.trim()==='CERN';})||descriptions.slice().sort(function(a,b){return Math.abs(a.textContent.length-60)-Math.abs(b.textContent.length-60);})[0];
+  if(!reference)return;
+  function available(el){
+   var a=el.parentElement,cs=getComputedStyle(a);
+   return a.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-el.previousElementSibling.offsetHeight-(parseFloat(cs.rowGap)||6);
+  }
+  function fits(el,size,maxHeight){
+   el.style.fontSize=size+'px';
+   el.style.flexShrink='0';
+   var ok=el.scrollHeight<=maxHeight+1&&el.scrollWidth<=el.clientWidth+1;
+   el.style.flexShrink='';
+   return ok;
+  }
+  var target=Math.min(reference.parentElement.clientHeight/2,available(reference));
+  if(target<=0)return;
+  var base=32;
+  descriptions.forEach(function(el){
+   if(el.dataset.tvShort)el.textContent=el.dataset.tvShort;
+   var size=base,limit=available(el);
+   while(size>16&&!fits(el,size,limit))size-=0.25;
+   el.style.fontSize=size+'px';
+  });
+  document.querySelectorAll('.site-header p,.intro').forEach(function(el){el.style.fontSize='2.04rem';});
+
+ }
+ window.addEventListener('resize',fit);
+ window.addEventListener('pageshow',fit);
+ document.addEventListener('DOMContentLoaded',fit);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
+</script>
+<style>
+a.home-icon,nav.article-nav-icons a{box-sizing:content-box!important;display:inline-flex!important;align-items:center;justify-content:center;width:42px!important;height:42px!important;min-width:0!important;min-height:0!important;padding:0!important;border:1px solid rgba(255,255,255,.5)!important;border-radius:4px!important;background:rgba(0,0,0,.5)!important;color:#fff!important;text-decoration:none!important;flex-shrink:0;overflow:hidden}
+a.home-icon svg,nav.article-nav-icons a svg{width:22px;height:22px;stroke:#fff;opacity:1}
+a.home-icon:hover,nav.article-nav-icons a:hover,a.home-icon:focus-visible,nav.article-nav-icons a:focus-visible{background:rgba(0,0,0,.7)!important;outline:3px solid #555!important;outline-offset:2px}
+@media(min-width:768px){a.home-icon,nav.article-nav-icons a{width:30px!important;height:30px!important}a.home-icon svg,nav.article-nav-icons a svg{width:19px;height:19px}}
+</style><script>if (/Silk\//i.test(navigator.userAgent)) document.documentElement.classList.add('tv-silk');</script><style>html.tv-silk a.home-icon,html.tv-silk nav.article-nav-icons a{width:63px!important;height:63px!important}html.tv-silk a.home-icon svg,html.tv-silk nav.article-nav-icons a svg{width:33px!important;height:33px!important}html.tv-silk .back-to-top span{width:63px!important;height:63px!important;background-size:63px auto!important} @media(min-width:768px){html.tv-silk a.home-icon,html.tv-silk nav.article-nav-icons a{width:45px!important;height:45px!important}html.tv-silk a.home-icon svg,html.tv-silk nav.article-nav-icons a svg{width:28.5px!important;height:28.5px!important}html.tv-silk .back-to-top span{width:45px!important;height:45px!important;background-size:45px auto!important;font-size:39px;line-height:45px}} </style><link rel="stylesheet" href="../unified-nav.css"><script src="../unified-nav.js" defer></script><link rel="icon" href="../favicon.svg" type="image/svg+xml"></head>
+<body class="pastel-directory">
   <header class="site-header">
-    <h1>Utilità</h1>
+    <div class="test-header-row"><h1>Utilità</h1><div class="test-header-actions"><button type="button" class="test-nav-control test-back" aria-label="Pagina precedente" title="Pagina precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><a class="test-nav-control home-icon"  href="../" aria-label="Torna alla home" title="Torna alla home"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/></svg></a><button type="button" class="test-nav-control test-theme" aria-label="Cambia modalità giorno e notte" title="Cambia modalità giorno e notte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20V2Z"/><path d="M12 2a10 10 0 0 1 0 20"/><path d="M12 5v14"/></svg></button></div></div>
     <p>Piccoli strumenti per semplificare la vita quotidiana.</p>
   </header>
 
   <main>
-    <a class="back" href="../">&larr; Torna alla home</a>
+    
 
-    <section class="group">
+    <section class="group" data-tone="3">
       <h2>Le nostre web app</h2>
-      <div class="cards">
-      <a class="card" href="https://atelier-liquidi.netlify.app/" target="_blank" rel="noopener">
-        <img src="../assets/img/atelier-liquidi.svg" alt="Flaconi e un contagocce">
-        <div class="card-body">
-          <h2>Atelier Liquidi <span class="ext" aria-label="(si apre in una nuova scheda)">&#8599;</span></h2>
-          <p>Un calcolatore gratuito per i liquidi fai-da-te della sigaretta elettronica: VG, PG, basette e aroma in base a volume e nicotina. Senza pubblicità, le ricette restano nel tuo browser.</p>
-        </div>
-      </a>
-
-      <a class="card" href="https://tra-le-sedute.netlify.app/" target="_blank" rel="noopener">
-        <img src="../assets/img/tra-le-sedute.svg" alt="Un quaderno aperto con una penna, sotto la luna">
-        <div class="card-body">
-          <h2>Tra le sedute <span class="ext" aria-label="(si apre in una nuova scheda)">&#8599;</span></h2>
-          <p>Un quaderno digitale gratuito per i giorni tra una seduta e l'altra: diario delle emozioni, appunti per la terapia, sogni e un haiku in ogni pagina. Tutto resta privato sul tuo telefono.</p>
-        </div>
-      </a>
-      </div>
+      <ul class="links">
+        <li><a href="https://atelier-liquidi.netlify.app/" target="_blank" rel="noopener"><span class="tile-title">Atelier Liquidi <span aria-label="(si apre in una nuova scheda)">↗</span></span><span class="tile-description" data-tv-short="Calcolo liquidi e aromi.">Calcolatore di liquidi fai-da-te: VG, PG, nicotina e aromi.</span></a></li>
+        <li><a href="https://tra-le-sedute.netlify.app/" target="_blank" rel="noopener"><span class="tile-title">Tra le sedute <span aria-label="(si apre in una nuova scheda)">↗</span></span><span class="tile-description" data-tv-short="Diario privato per la terapia.">Diario privato delle emozioni, dei sogni e degli appunti per la terapia.</span></a></li>
+      </ul>
     </section>
-    <section class="group"><h2>Strumenti di uso quotidiano</h2><p class="intro">Una selezione di servizi esterni. I collegamenti si aprono in una nuova scheda.</p></section>
-    <section class="group">
+    <section class="group" data-tone="3"><h2>Strumenti di uso quotidiano</h2><p class="intro">Una selezione di servizi esterni. I collegamenti si aprono in una nuova scheda.</p></section>
+    <section class="group" data-tone="0">
       <h2>Meteo</h2>
       <ul class="links">
-        <li><a href="https://www.meteoam.it/" target="_blank" rel="noopener">Meteo AM</a></li>
-        <li><a href="https://www.3bmeteo.com/" target="_blank" rel="noopener">3Bmeteo</a></li>
-        <li><a href="https://www.windy.com/" target="_blank" rel="noopener">Windy</a></li>
+        <li><a href="https://www.meteoam.it/" target="_blank" rel="noopener"><span class="tile-title">Meteo AM</span><span class="tile-description" data-tv-short="Meteo Aeronautica Militare.">Previsioni e osservazioni meteorologiche dell'Aeronautica Militare.</span></a></li>
+        <li><a href="https://www.3bmeteo.com/" target="_blank" rel="noopener"><span class="tile-title">3Bmeteo</span><span class="tile-description" data-tv-short="Previsioni meteo locali.">Previsioni locali, mappe e aggiornamenti meteorologici.</span></a></li>
+        <li><a href="https://www.windy.com/" target="_blank" rel="noopener"><span class="tile-title">Windy</span><span class="tile-description" data-tv-short="Vento, pioggia e temperature.">Mappe interattive di vento, pioggia e temperature.</span></a></li>
       </ul>
     </section>
-    <section class="group">
+    <section class="group" data-tone="2">
       <h2>Mappe e mobilità</h2>
       <ul class="links">
-        <li><a href="https://maps.google.com/" target="_blank" rel="noopener">Google Maps</a></li>
-        <li><a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a></li>
-        <li><a href="https://www.viamichelin.it/" target="_blank" rel="noopener">ViaMichelin</a></li>
+        <li><a href="https://maps.google.com/" target="_blank" rel="noopener"><span class="tile-title">Google Maps</span><span class="tile-description" data-tv-short="Mappe e itinerari.">Mappe, luoghi e itinerari con diversi mezzi di trasporto.</span></a></li>
+        <li><a href="https://www.openstreetmap.org/" target="_blank" rel="noopener"><span class="tile-title">OpenStreetMap</span><span class="tile-description" data-tv-short="Mappe collaborative.">Mappe geografiche aperte e collaborative.</span></a></li>
+        <li><a href="https://www.viamichelin.it/" target="_blank" rel="noopener"><span class="tile-title">ViaMichelin</span><span class="tile-description" data-tv-short="Percorsi e costi di viaggio.">Itinerari stradali, distanze e costi di viaggio.</span></a></li>
       </ul>
     </section>
-    <section class="group">
+    <section class="group" data-tone="1">
       <h2>Lingue e traduzioni</h2>
       <ul class="links">
-        <li><a href="https://translate.google.it/" target="_blank" rel="noopener">Google Traduttore</a></li>
-        <li><a href="https://www.deepl.com/translator" target="_blank" rel="noopener">DeepL</a></li>
-        <li><a href="https://www.wordreference.com/it/" target="_blank" rel="noopener">WordReference</a></li>
+        <li><a href="https://translate.google.it/" target="_blank" rel="noopener"><span class="tile-title">Google Traduttore</span><span class="tile-description" data-tv-short="Traduzione automatica.">Traduzione automatica di testi in numerose lingue.</span></a></li>
+        <li><a href="https://www.deepl.com/translator" target="_blank" rel="noopener"><span class="tile-title">DeepL</span><span class="tile-description" data-tv-short="Traduzioni e documenti.">Traduzione di testi e documenti con strumenti di riformulazione.</span></a></li>
+        <li><a href="https://www.wordreference.com/it/" target="_blank" rel="noopener"><span class="tile-title">WordReference</span><span class="tile-description" data-tv-short="Dizionari e forum linguistici.">Dizionari bilingui, esempi e forum linguistici.</span></a></li>
       </ul>
     </section>
-    <section class="group">
+    <section class="group" data-tone="4">
       <h2>Calcoli e conversioni</h2>
       <ul class="links">
-        <li><a href="https://www.wolframalpha.com/" target="_blank" rel="noopener">WolframAlpha</a></li>
-        <li><a href="https://www.convertworld.com/it/" target="_blank" rel="noopener">Convertworld</a></li>
-        <li><a href="https://www.xe.com/" target="_blank" rel="noopener">XE Valute</a></li>
+        <li><a href="https://www.wolframalpha.com/" target="_blank" rel="noopener"><span class="tile-title">WolframAlpha</span><span class="tile-description" data-tv-short="Calcoli e dati scientifici.">Calcoli, problemi matematici e dati scientifici.</span></a></li>
+        <li><a href="https://www.convertworld.com/it/" target="_blank" rel="noopener"><span class="tile-title">Convertworld</span><span class="tile-description" data-tv-short="Conversioni di misura.">Conversione di unità di misura e grandezze.</span></a></li>
+        <li><a href="https://www.xe.com/" target="_blank" rel="noopener"><span class="tile-title">XE Valute</span><span class="tile-description" data-tv-short="Cambio valute.">Tassi di cambio e conversione delle valute.</span></a></li>
       </ul>
     </section>
-    <section class="group">
+    <section class="group" data-tone="5">
       <h2>Documenti e informatica</h2>
       <ul class="links">
-        <li><a href="https://tools.pdf24.org/it/" target="_blank" rel="noopener">PDF24</a></li>
-        <li><a href="https://www.virustotal.com/" target="_blank" rel="noopener">VirusTotal</a></li>
-        <li><a href="https://www.speedtest.net/" target="_blank" rel="noopener">Speedtest</a></li>
+        <li><a href="https://tools.pdf24.org/it/" target="_blank" rel="noopener"><span class="tile-title">PDF24</span><span class="tile-description" data-tv-short="Strumenti per PDF.">Unire, dividere, comprimere e convertire PDF.</span></a></li>
+        <li><a href="https://www.virustotal.com/" target="_blank" rel="noopener"><span class="tile-title">VirusTotal</span><span class="tile-description" data-tv-short="Analisi file e URL. No dati privati.">Analisi di file e URL; non inviare dati riservati.</span></a></li>
+        <li><a href="https://www.speedtest.net/" target="_blank" rel="noopener"><span class="tile-title">Speedtest</span><span class="tile-description" data-tv-short="Velocità e latenza Internet.">Misura velocità Internet, download, upload e latenza.</span></a></li>
       </ul>
       <p class="intro">Per documenti riservati, evita di caricare file su servizi esterni senza averne verificato le condizioni di riservatezza.</p>
     </section>
-    <p class="to-top"><a href="#">↑ Torna su</a></p>
+    
   </main>
 
   <footer class="site-footer">
     Informarsi. Comprendere. Pensare. · news+ web
   </footer>
-</body>
+<button class="back-to-top" type="button" aria-label="Torna su" title="Torna su"><span aria-hidden="true"></span></button><script>(()=>{const b=document.querySelector('.back-to-top');const update=()=>b.classList.toggle('is-visible',window.scrollY>120);window.addEventListener('scroll',update,{passive:true});window.addEventListener('pageshow',update);update();b.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))})()</script><script>document.addEventListener('DOMContentLoaded',()=>document.documentElement.classList.remove('editorial-initializing'));</script><script>(()=>{document.querySelector('.test-back')?.addEventListener('click',()=>{if(history.length>1)history.back();else location.href='../'});document.querySelector('.test-theme')?.addEventListener('click',()=>{const dark=document.documentElement.classList.toggle('newsplus-test-dark');try{localStorage.setItem('newsplus-test-theme',dark?'dark':'light')}catch(e){}})})()</script></body>
 </html>
