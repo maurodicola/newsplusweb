@@ -87,3 +87,14 @@ html.tv-silk body.pastel-directory .links .tile-title{font-size:clamp(22px,2.6vw
 html.tv-silk body.pastel-directory .links .tile-description{font-size:clamp(15px,1.6vw,24px)!important}
 @media(max-width:700px){html body.pastel-directory .site-header,html body.pastel-directory main{padding-inline:18px}html body.pastel-directory .links,html.tv-silk body.pastel-directory .links{grid-template-columns:repeat(2,minmax(0,1fr))}html body.pastel-directory .links a{padding:16px;min-height:125px}}
 @media(max-width:360px){html body.pastel-directory .links,html.tv-silk body.pastel-directory .links{grid-template-columns:1fr}}
+
+/* Modalità notte persistente, limitata all'area TEST. */
+html.newsplus-test-dark{color-scheme:dark;background:#172321}
+html.newsplus-test-dark body.pastel-directory{color-scheme:dark;--bg:#172321;--surface:#30413d;--text:#f1efe7;--muted:#c2cfc6;--accent:#e3a18e;--border:#48534d;background:var(--bg);color:var(--text)}
+html.newsplus-test-dark body.pastel-directory .group{--tile:#304640;--ink:#f1efe7}
+html.newsplus-test-dark body.pastel-directory [data-tone="1"],html.newsplus-test-dark body.pastel-directory .card:nth-child(6n+2){--tile:#453b32;--ink:#f4e5d6}
+html.newsplus-test-dark body.pastel-directory [data-tone="2"],html.newsplus-test-dark body.pastel-directory .card:nth-child(6n+3){--tile:#3d3548;--ink:#ede1f5}
+html.newsplus-test-dark body.pastel-directory [data-tone="3"],html.newsplus-test-dark body.pastel-directory .card:nth-child(6n+4){--tile:#30483b;--ink:#e0f3e5}
+html.newsplus-test-dark body.pastel-directory [data-tone="4"],html.newsplus-test-dark body.pastel-directory .card:nth-child(6n+5){--tile:#48432e;--ink:#f3eac7}
+html.newsplus-test-dark body.pastel-directory [data-tone="5"],html.newsplus-test-dark body.pastel-directory .card:nth-child(6n+6){--tile:#493641;--ink:#f6e1eb}
+html.newsplus-test-dark body.pastel-directory .home-icon,html.newsplus-test-dark body.pastel-directory .to-top a{background:#30413d;color:#f1efe7}
