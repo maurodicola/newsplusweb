@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f5f3ee"/>
+<rect x="48" y="42" width="92" height="92" rx="20" fill="#244744"/>
+<text x="62" y="110" font-family="DejaVu Serif,Georgia,serif" font-size="62" font-weight="bold" fill="#f5f3ee">N</text>
+<text x="105" y="103" font-family="DejaVu Sans,Arial,sans-serif" font-size="37" font-weight="bold" fill="#d27353">+</text>
+<path d="M170 58V126" stroke="#b84d32" stroke-width="4"/>
+<text x="198" y="110" font-family="DejaVu Serif,Georgia,serif" font-size="60" fill="#182524">News<tspan fill="#b84d32">+</tspan> Web</text>
+<path d="M52 160H1148" stroke="#bdc8bf" stroke-width="2"/>
+<text x="60" y="292" font-family="DejaVu Serif,Georgia,serif" font-size="72" fill="#182524">Il mondo,</text>
+<text x="60" y="375" font-family="DejaVu Serif,Georgia,serif" font-size="72" fill="#182524">da comprendere.</text>
+<rect x="60" y="405" width="140" height="6" fill="#b84d32"/>
+<text x="60" y="455" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-style="italic" fill="#244744">Non soltanto sapere cosa accade, ma comprendere perché.</text>
+<g transform="translate(965,314)" fill="none" stroke="#315956" stroke-width="3">
+<ellipse rx="190" ry="69" transform="rotate(0)"/>
+<ellipse rx="190" ry="69" transform="rotate(58)"/>
+<ellipse rx="190" ry="69" transform="rotate(-58)"/>
+</g>
+<circle cx="965" cy="314" r="34" fill="#b84d32"/>
+<circle cx="1130" cy="314" r="12" fill="#315956"/>
+<circle cx="850" cy="205" r="12" fill="#315956"/>
+<circle cx="1070" cy="445" r="12" fill="#315956"/>
+<g transform="translate(86,0)"><rect x="-12" y="506" width="118" height="80" rx="8" fill="#e7e4db"/><text x="46" y="548" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" fill="#244744">▣</text><text x="46" y="572" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="600" fill="#182524">TV</text></g><g transform="translate(220,0)"><rect x="-12" y="506" width="118" height="80" rx="8" fill="#e9d9c4"/><text x="46" y="548" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" fill="#244744">♫</text><text x="46" y="572" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="600" fill="#182524">Radio</text></g><g transform="translate(354,0)"><rect x="-12" y="506" width="118" height="80" rx="8" fill="#e7e4db"/><text x="46" y="548" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" fill="#244744">▤</text><text x="46" y="572" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="600" fill="#182524">Giornali</text></g><g transform="translate(488,0)"><rect x="-12" y="506" width="118" height="80" rx="8" fill="#e9d9c4"/><text x="46" y="548" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" fill="#244744">▥</text><text x="46" y="572" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="600" fill="#182524">Notizie</text></g><g transform="translate(622,0)"><rect x="-12" y="506" width="118" height="80" rx="8" fill="#e7e4db"/><text x="46" y="548" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" fill="#244744">◇</text><text x="46" y="572" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="600" fill="#182524">Conoscenza</text></g><g transform="translate(756,0)"><rect x="-12" y="506" width="118" height="80" rx="8" fill="#e9d9c4"/><text x="46" y="548" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" fill="#244744">✎</text><text x="46" y="572" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="600" fill="#182524">Scritti</text></g><g transform="translate(890,0)"><rect x="-12" y="506" width="118" height="80" rx="8" fill="#e7e4db"/><text x="46" y="548" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" fill="#244744">⚒</text><text x="46" y="572" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="600" fill="#182524">Utilità</text></g><g transform="translate(1024,0)"><rect x="-12" y="506" width="118" height="80" rx="8" fill="#e9d9c4"/><text x="46" y="548" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" fill="#244744">◎</text><text x="46" y="572" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="600" fill="#182524">Facebook</text></g>
+<path d="M52 604H1148" stroke="#bdc8bf" stroke-width="2"/>
+</svg>
