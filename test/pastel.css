@@ -98,3 +98,13 @@ html.newsplus-test-dark body.pastel-directory [data-tone="3"],html.newsplus-test
 html.newsplus-test-dark body.pastel-directory [data-tone="4"],html.newsplus-test-dark body.pastel-directory .card:nth-child(6n+5){--tile:#48432e;--ink:#f3eac7}
 html.newsplus-test-dark body.pastel-directory [data-tone="5"],html.newsplus-test-dark body.pastel-directory .card:nth-child(6n+6){--tile:#493641;--ink:#f6e1eb}
 html.newsplus-test-dark body.pastel-directory .home-icon,html.newsplus-test-dark body.pastel-directory .to-top a{background:#30413d;color:#f1efe7}
+
+/* Correzione specificità: le regole editoriali html body .group prevalevano sul tema notte. */
+html.newsplus-test-dark body.pastel-directory .group{--tile:#304640;--ink:#f1efe7}
+html.newsplus-test-dark body.pastel-directory .group[data-tone="0"]{--tile:#244744;--ink:#fff}
+html.newsplus-test-dark body.pastel-directory .group[data-tone="1"]{--tile:#453b32;--ink:#f4e5d6}
+html.newsplus-test-dark body.pastel-directory .group[data-tone="2"]{--tile:#3d3548;--ink:#ede1f5}
+html.newsplus-test-dark body.pastel-directory .group[data-tone="3"]{--tile:#30483b;--ink:#e0f3e5}
+html.newsplus-test-dark body.pastel-directory .group[data-tone="4"]{--tile:#48432e;--ink:#f3eac7}
+html.newsplus-test-dark body.pastel-directory .group[data-tone="5"]{--tile:#493641;--ink:#f6e1eb}
+html.newsplus-test-dark body.pastel-directory .site-header p,html.newsplus-test-dark body.pastel-directory .intro{color:var(--muted)}
