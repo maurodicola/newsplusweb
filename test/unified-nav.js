@@ -1,0 +1,31 @@
+/* Stesso gruppo di pulsanti su tutte le pagine interne di TEST. */
+(function(){
+const iconBack='<svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
+const iconHome='<svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/></svg>';
+const iconTheme='<svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20V2Z"/><path d="M12 2a10 10 0 0 1 0 20"/><path d="M12 5v14"/></svg>';
+const storage='newsplus-test-theme';
+function init(){
+const article=document.querySelector('.article-header');
+const directory=document.querySelector('.test-header-actions');
+const tv=!article&&!directory&&document.querySelector('header .test-back');
+const target=directory|| (article?article:tv?document.querySelector('body > header'):null);
+if(!target)return;
+let nav;
+if(directory){nav=directory;nav.replaceChildren();}
+else {nav=document.createElement('nav');if(article){const old=article.querySelector('.article-nav-icons');if(old)old.remove();article.prepend(nav);}else{document.querySelector('header .test-back')?.remove();document.querySelector('header .home-icon')?.remove();document.querySelector('header #theme')?.remove();const h=target.querySelector('h1');h?.insertAdjacentElement('afterend',nav);}}
+nav.classList.add('test-unified-nav');
+nav.setAttribute('aria-label','Navigazione');
+const articlePath=!!article;
+const homeHref=articlePath?'../../':'../';
+const backHref=articlePath?'../':'../';
+const back=document.createElement('button');back.type='button';back.className='test-unified-control';back.title='Indietro';back.setAttribute('aria-label','Indietro');back.innerHTML=iconBack;back.addEventListener('click',()=>{if(articlePath)location.href=backHref;else if(history.length>1)history.back();else location.href=backHref;});
+const home=document.createElement('a');home.className='test-unified-control';home.href=homeHref;home.title='Home';home.setAttribute('aria-label','Torna alla home');home.innerHTML=iconHome;
+const theme=document.createElement('button');theme.type='button';theme.className='test-unified-control';theme.title='Giorno / notte';theme.setAttribute('aria-label','Cambia modalità giorno e notte');theme.innerHTML=iconTheme;
+nav.append(back,home,theme);
+function apply(dark){document.documentElement.classList.toggle('newsplus-test-dark',dark);if(article||tv)document.body.classList.toggle('dark',dark);try{localStorage.setItem(storage,dark?'dark':'light')}catch(e){}}
+let dark=false;try{dark=localStorage.getItem(storage)==='dark'}catch(e){}
+apply(dark);
+theme.addEventListener('click',()=>apply(!document.documentElement.classList.contains('newsplus-test-dark')));
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
