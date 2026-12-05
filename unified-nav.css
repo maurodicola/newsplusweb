@@ -73,3 +73,20 @@ html body .article-header>.test-unified-nav{
     font-size:clamp(27px,calc(19vw - 32px),42px);overflow-wrap:anywhere;
   }
 }
+
+/* Article masthead: reserve the whole homepage grid for the wordmark. */
+html body:has(.article-header>.test-unified-nav)> .editorial-bar{
+  box-sizing:border-box;width:100%;max-width:1160px;margin:0 auto;
+  min-height:calc(var(--news-nav-top)*2 + var(--news-nav-size) + 1px);
+  padding:14px var(--news-nav-inset);flex-wrap:nowrap;justify-content:flex-start;
+}
+html body:has(.article-header>.test-unified-nav)> .editorial-bar>a{
+  white-space:nowrap;line-height:42px;
+}
+body .article-header:has(>.test-unified-nav)::before{content:none}
+@media(max-width:700px){
+  html body:has(.article-header>.test-unified-nav)> .editorial-bar{padding-block:12px}
+}
+@media(max-width:310px){
+  html body:has(.article-header>.test-unified-nav)> .editorial-bar>a{font-size:clamp(18px,8vw,25px)}
+}
