@@ -1,0 +1,700 @@
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --text: #1f2933;
+  --muted: #5f6b7a;
+  --accent: #1e3a8a;
+  --border: #e3e6eb;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1419;
+    --surface: #1a2028;
+    --text: #e6e9ee;
+    --muted: #9aa5b4;
+    --accent: #8ab4ff;
+    --border: #2a323d;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.site-header {
+  text-align: center;
+  padding: 2.5rem 1rem 1.5rem;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  color: var(--accent);
+}
+
+.site-header p {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.15);
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 1rem 1.2rem 1.3rem;
+}
+
+.card-body h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.3rem;
+  color: var(--accent);
+}
+
+.card-body p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.site-footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Pagine di secondo livello */
+.back {
+  display: inline-block;
+  margin: 1.2rem 0 0;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.back:hover { text-decoration: underline; }
+
+.group {
+  margin-top: 2rem;
+}
+
+.group h2 {
+  margin: 0 0 0.8rem;
+  font-size: 1.15rem;
+  color: var(--accent);
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 0.3rem;
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 0.7rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.links a {
+  display: block;
+  padding: 0.75rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.links a:hover,
+.links a:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.links a.guide {
+  border-left-color: var(--muted);
+  font-weight: 500;
+  font-style: italic;
+}
+
+/* Elenco degli scritti */
+.intro {
+  max-width: 680px;
+  margin: 1.5rem 0 0;
+  color: var(--muted);
+}
+
+.writings {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.writing {
+  display: block;
+  padding: 1.1rem 1.3rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+a.writing {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+a.writing:hover,
+a.writing:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.writing h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+  color: var(--accent);
+}
+
+.writing p {
+  margin: 0;
+}
+
+.writing .meta {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: var(--border);
+  font-size: 0.75rem;
+}
+
+.writing.featured {
+  border-left-width: 6px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(167, 139, 250, 0.08)), var(--surface);
+}
+
+/* Pagine di lettura */
+.article {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+}
+
+.article-header {
+  text-align: center;
+  padding: 2.5rem 0 1.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+
+.article-header .back {
+  display: block;
+  margin: 0 0 1.5rem;
+  text-align: left;
+}
+
+.article-header h1 {
+  margin: 0;
+  font-size: 2.1rem;
+  line-height: 1.25;
+  color: var(--accent);
+}
+
+.article-header .date {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.prose {
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-size: 1.2rem;
+  line-height: 1.8;
+}
+
+.prose p {
+  margin: 0 0 1.3rem;
+}
+
+.prose .verses p {
+  margin: 0 0 0.9rem;
+}
+
+.article-footer {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.article-footer .back {
+  margin: 0.8rem 0 0;
+}
+
+.site-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-footer a:hover { text-decoration: underline; }
+
+.prose .contact {
+  margin-top: 1.8rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.05rem;
+}
+
+.prose .contact a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.prose .contact a:hover { text-decoration: underline; }
+
+.article-header .subtitle {
+  margin: 0.5rem 0 0;
+  font-size: 1.15rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.prose h2 {
+  margin: 2.4rem 0 1rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.3rem;
+  line-height: 1.35;
+  color: var(--accent);
+}
+
+.prose h3 {
+  margin: 2rem 0 0.8rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+.prose ul {
+  margin: 0 0 1.3rem;
+  padding-left: 1.4rem;
+}
+
+.prose li {
+  margin-bottom: 0.4rem;
+}
+
+.prose .closing {
+  margin-top: 2rem;
+  font-style: italic;
+  text-align: center;
+}
+
+/* Animazione incorporata (es. lemniscata) */
+.stage {
+  margin: 0 0 2.5rem;
+}
+
+.stage iframe {
+  display: block;
+  width: 100%;
+  height: 70vh;
+  min-height: 360px;
+  max-height: 640px;
+  border: 0;
+  border-radius: 12px;
+  background: #000;
+  box-shadow: var(--shadow);
+}
+
+.stage figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.stage figcaption a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.stage figcaption a:hover { text-decoration: underline; }
+
+@media (max-width: 600px) {
+  .stage iframe {
+    height: 60vh;
+    min-height: 300px;
+  }
+}
+
+/* Dialoghi */
+.dialogue .line {
+  margin-bottom: 1rem;
+}
+
+.dialogue .speaker {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.85em;
+  letter-spacing: 0.02em;
+}
+
+.dialogue .human .speaker { color: var(--accent); }
+.dialogue .ai .speaker { color: #7c3aed; }
+
+@media (prefers-color-scheme: dark) {
+  .dialogue .ai .speaker { color: #b9a4ff; }
+}
+
+/* Indice dei testi lunghi */
+.toc {
+  margin: 0 0 2.5rem;
+  padding: 1rem 1.3rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.toc summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.toc ol {
+  margin: 0.8rem 0 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.toc li {
+  margin: 0.25rem 0;
+}
+
+.toc li.part {
+  margin-top: 0.8rem;
+  font-weight: 600;
+}
+
+.toc li.chapter {
+  padding-left: 1rem;
+}
+
+.toc a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.toc a:hover { color: var(--accent); text-decoration: underline; }
+
+.prose h2,
+.prose h3 {
+  scroll-margin-top: 1rem;
+}
+
+.prose .part-title {
+  margin-top: 3.2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 1.4rem;
+}
+
+.prose .lead {
+  font-style: italic;
+  font-size: 1.3rem;
+  text-align: center;
+  margin: 1.5rem 0 2rem;
+}
+
+.prose dl {
+  margin: 0 0 1.3rem;
+}
+
+.prose dt {
+  font-weight: 700;
+  margin-top: 0.8rem;
+}
+
+.prose dd {
+  margin: 0.1rem 0 0 1.2rem;
+}
+
+.to-top {
+  display: block;
+  margin: 2rem 0 0;
+  text-align: center;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.9rem;
+}
+
+.to-top a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.prose .part-title .kicker {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.prose.verse-mode p {
+  margin-bottom: 0.55rem;
+}
+
+.prose .stanza {
+  height: 1.2rem;
+}
+
+.prose .term {
+  margin: 1.4rem 0 0.3rem;
+}
+
+.prose .note {
+  color: var(--muted);
+  text-align: center;
+}
+
+.prose blockquote {
+  margin: 1.5rem 0;
+  padding: 1rem 1.3rem;
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  border-radius: 0 10px 10px 0;
+  font-style: italic;
+}
+
+.prose blockquote p { margin: 0 0 0.6rem; }
+
+.prose blockquote .source {
+  font-style: normal;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.9rem;
+  margin: 0.8rem 0 0;
+}
+
+.prose blockquote .source a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.prose .verses a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+.prose blockquote p a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+/* Testi di AI Haiku Gaea */
+.article-header .author-note {
+  max-width: 520px;
+  margin: 1rem auto 0;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.epigraph {
+  margin: 0 auto 2.5rem;
+  max-width: 420px;
+  text-align: center;
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.prose .poem {
+  margin: 0 0 1.6rem;
+  line-height: 1.75;
+}
+
+.prose p a,
+.prose li a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+.prose .haiku {
+  margin: 2rem 0;
+  text-align: center;
+  font-style: italic;
+}
+
+/* Home: 8 schede, 4 per riga su schermi larghi */
+.home main {
+  max-width: 1240px;
+}
+
+.cards-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 1100px) {
+  .cards-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .cards-4 { grid-template-columns: 1fr; }
+}
+
+.card .ext {
+  font-size: 0.85em;
+  color: var(--muted);
+}
+
+/* Avviso browser interno di Facebook / Instagram */
+.inapp-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 0.9rem 2.8rem 0.9rem 1rem;
+  background: #fff7e6;
+  color: #5c3b00;
+  border-bottom: 1px solid #f0c36d;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.inapp-msg,
+.inapp-hint {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.inapp-hint {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.inapp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 900px;
+  margin: 0.7rem auto 0;
+}
+
+.inapp-btn {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  border: 0;
+  border-radius: 8px;
+  background: #1e3a8a;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.inapp-btn-alt {
+  background: transparent;
+  color: #1e3a8a;
+  border: 1px solid #1e3a8a;
+}
+
+.inapp-close {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.5rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (prefers-color-scheme: dark) {
+  .inapp-bar {
+    background: #3a2a05;
+    color: #ffe4a8;
+    border-bottom-color: #7a5a12;
+  }
+  .inapp-btn { background: #8ab4ff; color: #0f1419; }
+  .inapp-btn-alt { background: transparent; color: #8ab4ff; border-color: #8ab4ff; }
+}
