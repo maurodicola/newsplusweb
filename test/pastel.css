@@ -61,3 +61,29 @@ body.pastel-directory .links{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:360px){body.pastel-directory .links{grid-template-columns:1fr}}
 
 @media(min-width:1200px){body.pastel-directory .links li{aspect-ratio:1/1;min-height:0}body.pastel-directory .links a{box-sizing:border-box;min-height:0;min-width:0;padding:16px;gap:.45rem}body.pastel-directory .links .tile-title{font-size:1.15rem;overflow-wrap:anywhere}body.pastel-directory .links .tile-description{font-size:.9rem;line-height:1.4}}
+
+/* Editorial TEST theme */
+html body.pastel-directory{--bg:#f5f3ee;--surface:#e7e4db;--text:#182524;--muted:#48534d;--accent:#b84d32;--border:#d6d5cd;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+html body.pastel-directory .site-header,html body.pastel-directory main{max-width:1160px;padding-inline:32px}
+html body.pastel-directory .site-header{padding-top:24px;padding-bottom:20px;border-bottom:1px solid var(--border);background:transparent}
+html body.pastel-directory .site-header h1{font:normal clamp(42px,6vw,79px)/1.03 Georgia,serif;letter-spacing:-2px;color:var(--text)}
+html body.pastel-directory .group{--tile:#e7e4db;--ink:#182524;margin-top:24px}
+html body.pastel-directory .group[data-tone="0"]{--tile:#244744;--ink:#fff}
+html body.pastel-directory .group[data-tone="1"]{--tile:#e9d9c4;--ink:#182524}
+html body.pastel-directory .group[data-tone="2"]{--tile:#e8e0df;--ink:#182524}
+html body.pastel-directory .group[data-tone="3"]{--tile:#dce3dc;--ink:#182524}
+html body.pastel-directory .group[data-tone="4"]{--tile:#e9d9c4;--ink:#182524}
+html body.pastel-directory .group[data-tone="5"]{--tile:#e8e0df;--ink:#182524}
+html body.pastel-directory .group>h2{font:normal 30px/1.1 Georgia,serif;color:var(--text);margin-bottom:12px}
+html body.pastel-directory .links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch;grid-auto-flow:row}
+html body.pastel-directory .links li{aspect-ratio:auto;grid-area:auto;min-height:0;min-width:0}
+html body.pastel-directory .links a,html body.pastel-directory .writing{grid-area:auto;border:1px solid transparent;border-radius:0;min-height:130px;height:100%;padding:20px;justify-content:flex-start;align-items:flex-start;gap:6px;text-align:left;background:var(--tile);color:var(--ink)}
+html body.pastel-directory .links .tile-title,html body.pastel-directory .writing h3{font:normal 26px/1.1 Georgia,serif;color:inherit;margin:0}
+html body.pastel-directory .links .tile-description,html body.pastel-directory .writing p{font:14px/1.35 system-ui,sans-serif;color:inherit;margin:0}
+html body.pastel-directory .links a:hover,html body.pastel-directory .writing:hover{transform:translateY(-3px);outline:2px solid var(--accent)}
+html body.pastel-directory .site-footer{background:transparent;color:var(--text);border-top:1px solid var(--border)}
+html.tv-silk body.pastel-directory .links{grid-template-columns:repeat(6,minmax(0,1fr))}
+html.tv-silk body.pastel-directory .links .tile-title{font-size:clamp(22px,2.6vw,38px)!important}
+html.tv-silk body.pastel-directory .links .tile-description{font-size:clamp(15px,1.6vw,24px)!important}
+@media(max-width:700px){html body.pastel-directory .site-header,html body.pastel-directory main{padding-inline:18px}html body.pastel-directory .links,html.tv-silk body.pastel-directory .links{grid-template-columns:repeat(2,minmax(0,1fr))}html body.pastel-directory .links a{padding:16px;min-height:125px}}
+@media(max-width:360px){html body.pastel-directory .links,html.tv-silk body.pastel-directory .links{grid-template-columns:1fr}}
