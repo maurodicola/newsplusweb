@@ -117,3 +117,8 @@ html body.pastel-directory .test-header-actions .test-nav-control{display:inline
 html body.pastel-directory .test-header-actions .test-nav-control svg{width:23px;height:23px}
 html body.pastel-directory .test-header-actions .test-nav-control:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 @media(max-width:480px){html body.pastel-directory .test-header-actions{gap:5px}html body.pastel-directory .test-header-actions .test-nav-control{width:36px;height:36px;min-width:36px}}
+
+/* TEST: Home identico ai pulsanti freccia e tema, anche con vecchi stili TV/Silk. */
+html body.pastel-directory .test-header-actions>a.home-icon.test-nav-control{box-sizing:border-box!important;display:inline-flex!important;width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;margin:0!important;border:1px solid var(--border)!important;border-radius:6px!important;background:var(--surface)!important;color:var(--text)!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important}
+html body.pastel-directory .test-header-actions>a.home-icon.test-nav-control svg{width:23px!important;height:23px!important;stroke:currentColor!important;opacity:1!important}
+@media(max-width:480px){html body.pastel-directory .test-header-actions>a.home-icon.test-nav-control{width:36px!important;height:36px!important;min-width:36px!important}}
