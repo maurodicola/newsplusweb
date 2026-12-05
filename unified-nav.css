@@ -36,6 +36,7 @@ html.newsplus-test-dark body>header .test-unified-nav>.test-unified-control{
 }
 
 /* Public navigation: match the homepage's right inset and control baseline. */
+html{scrollbar-gutter:stable}
 :root{--news-nav-top:14px;--news-nav-inset:32px;--news-nav-size:42px}
 @media(max-width:700px){:root{--news-nav-top:12px;--news-nav-inset:18px}}
 /* On phones the 42px logo line centers the 36px homepage buttons 3px lower. */
