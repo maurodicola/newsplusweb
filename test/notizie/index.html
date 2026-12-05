@@ -66,7 +66,7 @@
 .back-to-top:hover span,.back-to-top:focus-visible span{opacity:1!important}
 @media(min-width:768px){.back-to-top{right:62px!important;bottom:60px!important}.back-to-top span{width:30px!important;height:30px!important}}
 
-</style><style>html.tv-silk body.pastel-directory .site-header p{line-height:1.55}html.tv-silk .tv-extra-intro{display:none}</style><script>if (/Silk\//i.test(navigator.userAgent)) document.documentElement.classList.add('tv-silk');</script>
+</style><style>html.tv-silk body.pastel-directory .site-header p{line-height:1.55}html.tv-silk .tv-extra-intro{display:none}</style><script>if (/Silk\//i.test(navigator.userAgent)) document.documentElement.classList.add('tv-silk');</script><style>html.tv-silk.editorial-initializing body{visibility:hidden}</style><script>if(document.documentElement.classList.contains('tv-silk')){document.documentElement.classList.add('editorial-initializing');setTimeout(()=>document.documentElement.classList.remove('editorial-initializing'),1200)}</script>
 <style>
 html.tv-silk body.pastel-directory .links{grid-template-columns:repeat(6,minmax(0,1fr))}
 html.tv-silk body.pastel-directory .links li{aspect-ratio:1/1;min-height:0}
@@ -162,5 +162,5 @@ a.home-icon:hover,nav.article-nav-icons a:hover,a.home-icon:focus-visible,nav.ar
   <footer class="site-footer">
     news+ web
   </footer>
-<button class="back-to-top" type="button" aria-label="Torna su" title="Torna su"><span aria-hidden="true"></span></button><script>(()=>{const b=document.querySelector('.back-to-top');const update=()=>b.classList.toggle('is-visible',window.scrollY>120);window.addEventListener('scroll',update,{passive:true});window.addEventListener('pageshow',update);update();b.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))})()</script></body>
+<button class="back-to-top" type="button" aria-label="Torna su" title="Torna su"><span aria-hidden="true"></span></button><script>(()=>{const b=document.querySelector('.back-to-top');const update=()=>b.classList.toggle('is-visible',window.scrollY>120);window.addEventListener('scroll',update,{passive:true});window.addEventListener('pageshow',update);update();b.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))})()</script><script>document.addEventListener('DOMContentLoaded',()=>document.documentElement.classList.remove('editorial-initializing'));</script></body>
 </html>
