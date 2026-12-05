@@ -34,3 +34,41 @@ html.newsplus-test-dark body>header .test-unified-nav>.test-unified-control{
  html.tv-silk body>header .test-unified-nav>.test-unified-control{
  flex-basis:36px!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;max-width:36px!important;max-height:36px!important}
 }
+
+/* Public navigation: match the homepage's right inset and control baseline. */
+:root{--news-nav-top:14px;--news-nav-inset:32px;--news-nav-size:42px}
+@media(max-width:700px){:root{--news-nav-top:12px;--news-nav-inset:18px}}
+/* On phones the 42px logo line centers the 36px homepage buttons 3px lower. */
+@media(max-width:480px){:root{--news-nav-top:15px;--news-nav-size:36px}}
+html body>header:has(>.tv-header-description),
+html body.pastel-directory>header.site-header:has(.test-header-actions){
+  padding-top:var(--news-nav-top)!important;
+  padding-inline:var(--news-nav-inset)!important;
+}
+html body>header:has(>.tv-header-description)>.test-unified-nav,
+html body.pastel-directory>header.site-header .test-header-actions.test-unified-nav{
+  align-self:start!important;
+}
+html body>header .test-unified-nav,
+html body .article-header>.test-unified-nav{
+  gap:8px!important;
+}
+html body>header .test-unified-nav>.test-unified-control,
+html body .article-header>.test-unified-nav>.test-unified-control{
+  border-color:#48534d!important;
+}
+/* Keep the writing column narrow, but align its controls to the site grid. */
+body:has(.article-header>.test-unified-nav){position:relative}
+body .article-header:has(>.test-unified-nav)::before{
+  content:"";display:block;height:calc(var(--news-nav-size) + 20px);
+}
+html body .article-header>.test-unified-nav{
+  position:absolute;z-index:1;top:var(--news-nav-top);
+  right:max(var(--news-nav-inset),calc((100% - 1160px)/2 + var(--news-nav-inset)));
+  margin:0;
+}
+@media(max-width:365px){
+  html body.pastel-directory>header.site-header .test-header-row>h1{
+    font-size:clamp(27px,calc(19vw - 32px),42px);overflow-wrap:anywhere;
+  }
+}
