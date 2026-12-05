@@ -6,12 +6,12 @@ const iconTheme='<svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="rou
 const storage='newsplus-test-theme';
 function init(){
 const article=document.querySelector('.article-header');
-const directory=document.querySelector('.test-header-actions');
+const directory=document.querySelector('.test-header-actions, body > header .test-unified-nav');
 const tv=!article&&!directory&&document.querySelector('header .test-back');
 const target=directory|| (article?article:tv?document.querySelector('body > header'):null);
 if(!target)return;
 let nav;
-if(directory){nav=directory;nav.replaceChildren();}
+if(directory){nav=directory;nav.replaceChildren();document.querySelector('body > header #theme')?.remove();}
 else {nav=document.createElement('nav');if(article){const old=article.querySelector('.article-nav-icons');if(old)old.remove();article.prepend(nav);}else{document.querySelector('header .test-back')?.remove();document.querySelector('header .home-icon')?.remove();document.querySelector('header #theme')?.remove();const h=target.querySelector('h1');h?.insertAdjacentElement('afterend',nav);}}
 nav.classList.add('test-unified-nav');
 nav.setAttribute('aria-label','Navigazione');
