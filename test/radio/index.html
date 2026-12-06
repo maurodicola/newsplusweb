@@ -20,6 +20,11 @@
   
   
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <style id="test-radio-critical-layout">/* Critical header geometry: applied before external styles load. */
+body.pastel-directory::before{content:"";display:block;height:42px;min-height:42px;flex:none;pointer-events:none}
+html body.pastel-directory header.site-header{padding-top:0!important}
+@media(max-width:480px){body.pastel-directory::before{height:36px;min-height:36px}}
+</style>
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/inapp.js" defer></script>
   <link rel="stylesheet" href="../pastel.css">
