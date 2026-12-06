@@ -90,3 +90,17 @@ body .article-header:has(>.test-unified-nav)::before{content:none}
 @media(max-width:310px){
   html body:has(.article-header>.test-unified-nav)> .editorial-bar>a{font-size:clamp(18px,8vw,25px)}
 }
+
+/* TEST vT1.10 — one coordinate system for all header actions, including Home.
+   The controls scroll with the document, not with the viewport. */
+:root{--test-actions-top:42px;--test-actions-inset:32px;--test-actions-grid:1160px;--test-actions-gap:8px}
+@media(max-width:700px){:root{--test-actions-top:36px;--test-actions-inset:18px}}
+html body:has(.test-unified-nav,nav[aria-label="Strumenti"]){position:relative!important}
+html body :is(header,.test-header-row,.article-header,.editorial-bar):has(.test-unified-nav,nav[aria-label="Strumenti"]){position:static!important}
+html body:has(.test-unified-nav,nav[aria-label="Strumenti"]) :is(header,.article-header) :is(.test-unified-nav,nav[aria-label="Strumenti"]){
+ position:absolute!important;inset:auto!important;top:var(--test-actions-top)!important;
+ right:max(var(--test-actions-inset),calc((100% - var(--test-actions-grid))/2 + var(--test-actions-inset)))!important;
+ left:auto!important;bottom:auto!important;transform:none!important;margin:0!important;padding:0!important;
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:nowrap!important;gap:var(--test-actions-gap)!important;z-index:5!important;
+}
+@media(max-width:480px){:root{--test-actions-gap:5px}}
