@@ -45,9 +45,9 @@ header,main,.platforms,body>p,footer{max-width:1568px}
 #grid .tile{aspect-ratio:auto;min-width:0;overflow-wrap:anywhere}
 @media(min-width:1200px){#grid .tile{aspect-ratio:1/1;min-height:0;padding:16px;justify-content:flex-start}#grid .word{font-size:1.15rem}#grid .caption{font-size:.9rem;line-height:1.4}#grid .n:not(:empty){position:static;font-size:.75rem}}html.newsplus-test-dark{color-scheme:dark;background:#172321}html.newsplus-test-dark body{background:#172321;color:#f1efe7}html.newsplus-test-dark body p{color:#c2cfc6}html.newsplus-test-dark body .tile:not(:first-child){background:#30413d;color:#f1efe7}html.newsplus-test-dark body button{background:#30413d;color:#f1efe7}header{justify-content:flex-start;gap:8px}header h1{margin-right:auto;font:normal clamp(42px,6vw,79px)/1.03 Georgia,serif}header .test-back,header #theme,header .home-icon{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;min-width:42px;border:1px solid #48534d;border-radius:6px;background:#e7e4db;color:#182524;padding:0;font:23px system-ui;cursor:pointer}html.newsplus-test-dark header .test-back,html.newsplus-test-dark header #theme,html.newsplus-test-dark header .home-icon{background:#30413d;color:#f1efe7}@media(max-width:480px){header .test-back,header #theme,header .home-icon{width:36px;height:36px;min-width:36px}}
 /* TEST tv: stable top band independent of header padding. */
-body::before{content:"";display:block;height:42px;min-height:42px;flex:none;pointer-events:none}
+body::before{content:none!important;display:none!important;height:0!important;min-height:0!important}
 html body>header{padding-top:0!important}
-@media(max-width:480px){body::before{height:36px;min-height:36px}}
+
 </style><style>html.tv-silk body>p{line-height:1.55}</style><script>if (/Silk\//i.test(navigator.userAgent) || window.matchMedia('(min-width: 900px) and (min-aspect-ratio: 16/10)').matches) document.documentElement.classList.add('tv-silk');</script><style>
 html.tv-silk #grid{grid-template-columns:repeat(6,minmax(0,1fr))}
 html.tv-silk #grid .tile{aspect-ratio:1/1;min-height:0;padding:10px;gap:6px;overflow:hidden}
