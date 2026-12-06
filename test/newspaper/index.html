@@ -66,9 +66,10 @@
 @media(min-width:768px){.back-to-top{right:62px!important;bottom:60px!important}.back-to-top span{width:30px!important;height:30px!important}}
 
 
-/* TEST: top clearance equals navigation button height, including existing space. */
-header.site-header,body>header{padding-top:42px!important}
-@media(max-width:480px){header.site-header,body>header{padding-top:36px!important}}
+/* TEST newspaper: stable top band independent of header padding. */
+body.pastel-directory::before{content:"";display:block;height:42px;min-height:42px;flex:none;pointer-events:none}
+html body>header{padding-top:0!important}
+@media(max-width:480px){body.pastel-directory::before{height:36px;min-height:36px}}
 </style><style>html.tv-silk body.pastel-directory .site-header p{line-height:1.55}html.tv-silk .tv-extra-intro{display:none}</style><script>if (/Silk\//i.test(navigator.userAgent)) document.documentElement.classList.add('tv-silk');</script><style>html.tv-silk.editorial-initializing body{visibility:hidden}</style><script>if(document.documentElement.classList.contains('tv-silk')){document.documentElement.classList.add('editorial-initializing');setTimeout(()=>document.documentElement.classList.remove('editorial-initializing'),1200)}</script>
 <style>
 html.tv-silk body.pastel-directory .links{grid-template-columns:repeat(6,minmax(0,1fr))}
