@@ -21,6 +21,24 @@ const back=document.createElement('button');back.type='button';back.className='t
 const home=document.createElement('a');home.className='test-unified-control';home.href=homeHref;home.title='Home';home.setAttribute('aria-label','Torna alla home');home.innerHTML=iconHome;
 const theme=document.createElement('button');theme.type='button';theme.className='test-unified-control';theme.title='Giorno / notte';theme.setAttribute('aria-label','Cambia modalità giorno e notte');theme.innerHTML=iconTheme;
 nav.append(back,home,theme);
+const masthead=article?document.querySelector('.editorial-bar'):document.createElement('div');
+if(masthead){
+ if(article){
+   masthead.classList.add('newsplus-global-masthead');
+   masthead.querySelector('#editorial-theme')?.remove();
+   masthead.append(nav);
+ }else{
+   masthead.className='newsplus-global-masthead';
+   const brand=document.createElement('a');
+   brand.className='newsplus-global-brand';
+   brand.href='../';
+   brand.innerHTML='News<b>+</b> Web';
+   masthead.append(brand,nav);
+   const pageHeader=document.querySelector('body > header');
+   if(pageHeader)pageHeader.before(masthead);
+ }
+}
+
 function apply(dark){document.documentElement.classList.toggle('newsplus-test-dark',dark);if(article||tv)document.body.classList.toggle('dark',dark);try{localStorage.setItem(storage,dark?'dark':'light')}catch(e){}}
 let dark=false;try{dark=localStorage.getItem(storage)==='dark'}catch(e){}
 apply(dark);
