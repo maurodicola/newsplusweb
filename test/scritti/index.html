@@ -66,6 +66,10 @@
 .back-to-top:hover span,.back-to-top:focus-visible span{opacity:1!important}
 @media(min-width:768px){.back-to-top{right:62px!important;bottom:60px!important}.back-to-top span{width:30px!important;height:30px!important}}
 
+
+/* TEST: top clearance equals navigation button height, including existing space. */
+header.site-header,body>header{padding-top:42px!important}
+@media(max-width:480px){header.site-header,body>header{padding-top:36px!important}}
 </style><style>html.tv-silk body.pastel-directory .site-header p{line-height:1.55}html.tv-silk body.pastel-directory main > .intro{display:none}html.tv-silk body.pastel-directory main > .intro + .group{margin-top:20px}</style><script>if (/Silk\//i.test(navigator.userAgent)) document.documentElement.classList.add('tv-silk');</script><style>html.tv-silk.editorial-initializing body{visibility:hidden}</style><script>if(document.documentElement.classList.contains('tv-silk')){document.documentElement.classList.add('editorial-initializing');setTimeout(()=>document.documentElement.classList.remove('editorial-initializing'),1200)}</script>
 <style>
 html.tv-silk body.pastel-directory .links{grid-template-columns:repeat(6,minmax(0,1fr))}
