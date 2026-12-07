@@ -209,3 +209,21 @@ html body>header.mia-header.newsplus-global-masthead+main{padding-top:24px!impor
  }
  html body>.newsplus-global-masthead+header.site-header{padding:24px 18px!important}
 }
+
+/* vT1.19 — controls match La mia News+: outlined, transparent, identical everywhere. */
+html body .test-unified-nav>.test-unified-control,
+html body>header.mia-header .test-unified-nav>.test-unified-control,
+html body>.newsplus-global-masthead>.test-unified-nav>.test-unified-control,
+html.tv-silk body .test-unified-nav>.test-unified-control{
+ box-sizing:border-box!important;
+ border:1px solid #48534d!important;
+ border-radius:6px!important;
+ background:transparent!important;
+ color:#182524!important;
+ box-shadow:none!important;
+ opacity:1!important;
+}
+html.newsplus-test-dark body .test-unified-nav>.test-unified-control,
+html body.dark .test-unified-nav>.test-unified-control{
+ border-color:#c5cec7!important;background:transparent!important;color:#f1efe7!important;
+}
