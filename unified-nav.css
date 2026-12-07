@@ -1,153 +1,93 @@
-/* Navigazione condivisa News+ Web TEST (home esclusa). */
-.test-unified-nav{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.test-unified-nav .test-unified-control{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;margin:0!important;padding:0!important;border:1px solid #48534d!important;border-radius:6px!important;background:#e7e4db!important;color:#182524!important;text-decoration:none!important;cursor:pointer!important;line-height:1!important;box-shadow:none!important;opacity:1!important}
-.test-unified-nav .test-unified-control svg{display:block!important;width:23px!important;height:23px!important;stroke:currentColor!important;fill:none!important;opacity:1!important}
-.test-unified-nav .test-unified-control:focus-visible{outline:3px solid currentColor!important;outline-offset:2px!important}
-html.newsplus-test-dark .test-unified-nav .test-unified-control,body.dark .test-unified-nav .test-unified-control{background:#30413d!important;color:#f1efe7!important;border-color:#48534d!important}
-body .test-header-actions.test-unified-nav{gap:8px}
-body .article-header .test-unified-nav{justify-content:flex-end;margin-bottom:20px}
-body .editorial-bar #editorial-theme{display:none!important}
-body header:has(>h1) .test-unified-nav{margin-left:auto}
-@media(max-width:480px){.test-unified-nav{gap:5px}.test-unified-nav .test-unified-control{flex-basis:36px!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important}}
+/* News+ Web TEST — testata, pulsanti e piè di pagina comuni a tutte le pagine.
+   vT1.20: riscritto da zero. Una sola regola per elemento, al posto degli strati
+   di correzioni precedenti. Le pagine marcano gli elementi con queste classi:
+   .newsplus-global-masthead  testata (marchio + pulsanti)
+   .test-unified-nav          gruppo di pulsanti
+   .test-unified-control      singolo pulsante
+   .newsplus-footer           piè di pagina */
 
-/* Stile finale: i tre comandi adottano l'aspetto pastello di Radio, anche in TV. */
-html body .test-unified-nav>.test-unified-control,
-html body>header .test-unified-nav>.test-unified-control,
-html.tv-silk body>header .test-unified-nav>.test-unified-control{
-  box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
-  max-width:42px!important;max-height:42px!important;margin:0!important;padding:0!important;
-  border:1px solid #deded8!important;border-radius:6px!important;background:#e7e4db!important;color:#182524!important;
-  box-shadow:none!important;text-decoration:none!important;transform:none!important;
-}
-html body .test-unified-nav>.test-unified-control svg,
-html.tv-silk body>header .test-unified-nav>.test-unified-control svg{
-  width:23px!important;height:23px!important;min-width:23px!important;min-height:23px!important;
-  max-width:23px!important;max-height:23px!important;flex:0 0 23px!important;stroke:currentColor!important;fill:none!important;
-}
-html.newsplus-test-dark body .test-unified-nav>.test-unified-control,
-html.newsplus-test-dark body>header .test-unified-nav>.test-unified-control{
-  background:#30413d!important;color:#f1efe7!important;border-color:#48534d!important;
-}
-@media(max-width:480px){
- html body .test-unified-nav>.test-unified-control,html body>header .test-unified-nav>.test-unified-control,
- html.tv-silk body>header .test-unified-nav>.test-unified-control{
- flex-basis:36px!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;max-width:36px!important;max-height:36px!important}
-}
-
-/* Public navigation: match the homepage's right inset and control baseline. */
 html{scrollbar-gutter:stable}
-:root{--news-nav-top:14px;--news-nav-inset:32px;--news-nav-size:42px}
-@media(max-width:700px){:root{--news-nav-top:12px;--news-nav-inset:18px}}
-/* On phones the 42px logo line centers the 36px homepage buttons 3px lower. */
-@media(max-width:480px){:root{--news-nav-top:15px;--news-nav-size:36px}}
-html body>header:has(>.tv-header-description),
-html body.pastel-directory>header.site-header:has(.test-header-actions){
-  padding-top:var(--news-nav-top)!important;
-  padding-inline:var(--news-nav-inset)!important;
-}
-html body>header:has(>.tv-header-description)>.test-unified-nav,
-html body.pastel-directory>header.site-header .test-header-actions.test-unified-nav{
-  align-self:start!important;
-}
-html body>header .test-unified-nav,
-html body .article-header>.test-unified-nav{
-  gap:8px!important;
-}
-html body>header .test-unified-nav>.test-unified-control,
-html body .article-header>.test-unified-nav>.test-unified-control{
-  border-color:#48534d!important;
-}
-/* Keep the writing column narrow, but align its controls to the site grid. */
-body:has(.article-header>.test-unified-nav){position:relative}
-body .article-header:has(>.test-unified-nav)::before{
-  content:"";display:block;height:calc(var(--news-nav-size) + 20px);
-}
-html body .article-header>.test-unified-nav{
-  position:absolute;z-index:1;top:var(--news-nav-top);
-  right:max(var(--news-nav-inset),calc((100% - 1160px)/2 + var(--news-nav-inset)));
-  margin:0;
-}
-@media(max-width:365px){
-  html body.pastel-directory>header.site-header .test-header-row>h1{
-    font-size:clamp(27px,calc(19vw - 32px),42px);overflow-wrap:anywhere;
-  }
-}
 
-/* Article masthead: reserve the whole homepage grid for the wordmark. */
-html body:has(.article-header>.test-unified-nav)> .editorial-bar{
-  box-sizing:border-box;width:100%;max-width:1160px;margin:0 auto;
-  min-height:calc(var(--news-nav-top)*2 + var(--news-nav-size) + 1px);
-  padding:14px var(--news-nav-inset);flex-wrap:nowrap;justify-content:flex-start;
-}
-html body:has(.article-header>.test-unified-nav)> .editorial-bar>a{
-  white-space:nowrap;line-height:42px;
-}
-body .article-header:has(>.test-unified-nav)::before{content:none}
-@media(max-width:700px){
-  html body:has(.article-header>.test-unified-nav)> .editorial-bar{padding-block:12px}
-}
-@media(max-width:310px){
-  html body:has(.article-header>.test-unified-nav)> .editorial-bar>a{font-size:clamp(18px,8vw,25px)}
-}
-
-/* TEST vT1.10 — one coordinate system for all header actions, including Home.
-   The controls scroll with the document, not with the viewport. */
-:root{--test-actions-top:42px;--test-actions-inset:32px;--test-actions-grid:1160px;--test-actions-gap:8px}
-@media(max-width:700px){:root{--test-actions-top:36px;--test-actions-inset:18px}}
-html body:has(.test-unified-nav,nav[aria-label="Strumenti"]){position:relative!important}
-html body :is(header,.test-header-row,.article-header,.editorial-bar):has(.test-unified-nav,nav[aria-label="Strumenti"]){position:static!important}
-html body:has(.test-unified-nav,nav[aria-label="Strumenti"]) :is(header,.article-header) :is(.test-unified-nav,nav[aria-label="Strumenti"]){
- position:absolute!important;inset:auto!important;top:var(--test-actions-top)!important;
- right:max(var(--test-actions-inset),calc((100% - var(--test-actions-grid))/2 + var(--test-actions-inset)))!important;
- left:auto!important;bottom:auto!important;transform:none!important;margin:0!important;padding:0!important;
- display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:nowrap!important;gap:var(--test-actions-gap)!important;z-index:5!important;
-}
-@media(max-width:480px){:root{--test-actions-gap:5px}}
-
-/* TEST: common masthead matching the homepage; section headings remain below. */
+/* Testata: stessa scatola su ogni pagina, home compresa. */
 html body>.newsplus-global-masthead{
  box-sizing:border-box!important;position:relative!important;
- display:flex!important;align-items:center!important;justify-content:space-between!important;
- gap:12px!important;width:100%!important;max-width:1160px!important;
- min-height:0!important;margin:0 auto!important;
- padding:42px 32px 14px!important;border-bottom:1px solid #d6d5cd!important;
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ align-items:center!important;justify-content:space-between!important;gap:12px!important;
+ width:100%!important;max-width:1160px!important;height:99px!important;min-height:0!important;max-height:none!important;
+ margin:0 auto!important;padding:42px 32px 14px!important;
+ border:0!important;border-bottom:1px solid #d6d5cd!important;
 }
-html body>.newsplus-global-masthead>.newsplus-global-brand,
 html body>.newsplus-global-masthead>a:first-child{
+ align-self:center!important;margin:0!important;
  font:850 28px/1.5 system-ui,sans-serif!important;letter-spacing:-1.5px!important;
  color:#182524!important;text-decoration:none!important;white-space:nowrap!important;
 }
-html body>.newsplus-global-masthead>.newsplus-global-brand b,
 html body>.newsplus-global-masthead>a:first-child b{color:#b84d32!important}
-html body>.newsplus-global-masthead>.test-unified-nav{
+html.newsplus-test-dark body>.newsplus-global-masthead,html body.dark>.newsplus-global-masthead{border-bottom-color:#48534d!important}
+html.newsplus-test-dark body>.newsplus-global-masthead>a:first-child,html body.dark>.newsplus-global-masthead>a:first-child{color:#f1efe7!important}
+
+/* Gruppo di pulsanti. */
+html body .test-unified-nav{
  position:static!important;inset:auto!important;transform:none!important;
- display:flex!important;flex-wrap:nowrap!important;gap:8px!important;
- margin:0!important;padding:0!important;align-self:center!important;
+ display:flex!important;flex-wrap:nowrap!important;align-items:center!important;align-self:center!important;
+ flex-shrink:0!important;gap:8px!important;margin:0!important;padding:0!important;
 }
-html body>.newsplus-global-masthead>.test-unified-nav>.test-unified-control{
- position:static!important;flex:0 0 42px!important;width:42px!important;height:42px!important;
- min-width:42px!important;min-height:42px!important;
+
+/* Pulsanti: contorno sottile, fondo trasparente, identici ovunque. */
+html body .test-unified-nav>.test-unified-control{
+ box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 42px!important;width:42px!important;height:42px!important;
+ min-width:42px!important;min-height:42px!important;max-width:42px!important;max-height:42px!important;
+ margin:0!important;padding:0!important;border:1px solid #48534d!important;border-radius:6px!important;
+ background:transparent!important;color:#182524!important;box-shadow:none!important;opacity:1!important;
+ transform:none!important;text-decoration:none!important;line-height:1!important;cursor:pointer!important;
 }
-html.newsplus-test-dark body>.newsplus-global-masthead,
-body.dark>.newsplus-global-masthead{border-color:#48534d!important}
-html.newsplus-test-dark body>.newsplus-global-masthead>a:first-child,
-body.dark>.newsplus-global-masthead>a:first-child{color:#f1efe7!important}
-html body>.newsplus-global-masthead+.site-header{
- padding-top:20px!important;
+html body .test-unified-nav>.test-unified-control svg{
+ display:block!important;flex:0 0 23px!important;width:23px!important;height:23px!important;
+ min-width:23px!important;min-height:23px!important;max-width:23px!important;max-height:23px!important;
+ stroke:currentColor!important;fill:none!important;opacity:1!important;
 }
-html body>.newsplus-global-masthead+.site-header .test-header-row{
- display:block!important;
+html body .test-unified-nav>.test-unified-control:focus-visible{outline:3px solid currentColor!important;outline-offset:2px!important}
+html.newsplus-test-dark body .test-unified-nav>.test-unified-control,
+html body.dark .test-unified-nav>.test-unified-control{border-color:#c5cec7!important;color:#f1efe7!important}
+
+/* Spazi tra la testata e il titolo della sezione. */
+html body:has(>.newsplus-global-masthead){padding-top:0!important;margin-top:0!important}
+html body:has(>.newsplus-global-masthead)::before{content:none!important;display:none!important}
+html body>.newsplus-global-masthead+header.site-header{margin:0 auto!important;padding:24px 32px!important;min-height:0!important}
+html body>.newsplus-global-masthead+header.site-header .test-header-row{display:block!important;margin:0!important;padding:0!important}
+html body>.newsplus-global-masthead+header.site-header h1{margin:0!important}
+html body>.newsplus-global-masthead+header.site-header p{margin-top:12px!important}
+html body>.newsplus-global-masthead+header:not(.site-header){margin-top:0!important;padding-top:24px!important;padding-left:32px!important;padding-right:32px!important}
+html body>header.mia-header.newsplus-global-masthead+main{padding-top:24px!important}
+
+/* Piè di pagina: uno solo, uguale su tutte le pagine. */
+html body>footer.newsplus-footer{
+ box-sizing:border-box!important;display:block!important;width:100%!important;max-width:1160px!important;
+ margin:24px auto 0!important;padding:12px 32px!important;border:0!important;border-top:1px solid #d6d5cd!important;
+ background:transparent!important;color:#52615b!important;font:13px/1.5 system-ui,sans-serif!important;
+ text-align:left!important;letter-spacing:0!important;text-transform:none!important;
 }
-html body>.newsplus-global-masthead+.site-header .test-header-actions{display:none!important}
+html body>footer.newsplus-footer a{color:inherit!important;text-decoration:none!important;font-weight:700!important}
+html body>footer.newsplus-footer a:hover{text-decoration:underline!important}
+html.newsplus-test-dark body>footer.newsplus-footer,html body.dark>footer.newsplus-footer{border-top-color:#48534d!important;color:#bdc8bf!important}
+
+/* Telefono. */
 @media(max-width:700px){
- html body>.newsplus-global-masthead{padding:36px 18px 12px!important}
+ html body>.newsplus-global-masthead{height:91px!important;padding:36px 18px 12px!important}
+ html body>.newsplus-global-masthead+header.site-header{padding:24px 18px!important}
+ html body>.newsplus-global-masthead+header:not(.site-header){padding-left:18px!important;padding-right:18px!important}
+ html body>footer.newsplus-footer{padding:12px 18px!important}
 }
 @media(max-width:480px){
- html body>.newsplus-global-masthead>.test-unified-nav{gap:5px!important}
- html body>.newsplus-global-masthead>.test-unified-nav>.test-unified-control{
-  flex:0 0 36px!important;width:36px!important;height:36px!important;
-  min-width:36px!important;min-height:36px!important;
+ html body .test-unified-nav>.test-unified-control{
+  flex-basis:36px!important;width:36px!important;height:36px!important;
+  min-width:36px!important;min-height:36px!important;max-width:36px!important;max-height:36px!important;
  }
- html body>.newsplus-global-masthead>a:first-child{font-size:clamp(21px,6vw,28px)!important}
+}
+@media(max-width:365px){
+ html body.pastel-directory>header.site-header .test-header-row>h1{font-size:clamp(27px,calc(19vw - 32px),42px);overflow-wrap:anywhere}
+}
+@media(max-width:340px){
+ html body>.newsplus-global-masthead>a:first-child{font-size:clamp(21px,7.5vw,28px)!important}
 }

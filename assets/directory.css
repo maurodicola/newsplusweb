@@ -1,0 +1,16 @@
+/* Stile comune delle pagine elenco (estratto dalle pagine). */
+html.tv-silk.editorial-initializing body{visibility:hidden}
+html.tv-silk body.pastel-directory .links{grid-template-columns:repeat(6,minmax(0,1fr))}
+html.tv-silk body.pastel-directory .links li{aspect-ratio:1/1;min-height:0}
+html.tv-silk body.pastel-directory .links a{box-sizing:border-box;min-height:0;min-width:0;padding:10px;gap:6px;overflow:hidden}
+html.tv-silk body.pastel-directory .links .tile-title{font-size:40.8px;font-weight:700;line-height:1.12;flex-shrink:0;max-width:100%;overflow-wrap:normal;word-break:normal;hyphens:none}
+html.tv-silk body.pastel-directory .links .tile-description{font-size:32px;line-height:1.2;min-height:0;overflow:hidden;max-width:100%;overflow-wrap:normal;word-break:normal}
+html.tv-silk body.pastel-directory .group>h2{font-size:2.15rem;font-weight:700;line-height:1.2;margin-bottom:12px}
+html.tv-silk body.pastel-directory .group{margin-top:32px}
+html.tv-silk body.pastel-directory .site-header h1{font-size:clamp(44.88px,5.1vw,61.2px)}
+html.tv-silk body.pastel-directory .site-header p,html.tv-silk body.pastel-directory .intro{font-size:2.04rem;line-height:1.55;max-width:none}
+a.home-icon,nav.article-nav-icons a{box-sizing:content-box!important;display:inline-flex!important;align-items:center;justify-content:center;width:42px!important;height:42px!important;min-width:0!important;min-height:0!important;padding:0!important;border:1px solid rgba(255,255,255,.5)!important;border-radius:4px!important;background:rgba(0,0,0,.5)!important;color:#fff!important;text-decoration:none!important;flex-shrink:0;overflow:hidden}
+a.home-icon svg,nav.article-nav-icons a svg{width:22px;height:22px;stroke:#fff;opacity:1}
+a.home-icon:hover,nav.article-nav-icons a:hover,a.home-icon:focus-visible,nav.article-nav-icons a:focus-visible{background:rgba(0,0,0,.7)!important;outline:3px solid #555!important;outline-offset:2px}
+@media(min-width:768px){a.home-icon,nav.article-nav-icons a{width:30px!important;height:30px!important}a.home-icon svg,nav.article-nav-icons a svg{width:19px;height:19px}}
+html.tv-silk a.home-icon,html.tv-silk nav.article-nav-icons a{width:63px!important;height:63px!important}html.tv-silk a.home-icon svg,html.tv-silk nav.article-nav-icons a svg{width:33px!important;height:33px!important}html.tv-silk .back-to-top span{width:63px!important;height:63px!important;background-size:63px auto!important} @media(min-width:768px){html.tv-silk a.home-icon,html.tv-silk nav.article-nav-icons a{width:45px!important;height:45px!important}html.tv-silk a.home-icon svg,html.tv-silk nav.article-nav-icons a svg{width:28.5px!important;height:28.5px!important}html.tv-silk .back-to-top span{width:45px!important;height:45px!important;background-size:45px auto!important;font-size:39px;line-height:45px}}
