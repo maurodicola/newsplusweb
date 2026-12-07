@@ -33,12 +33,12 @@ html body .test-unified-nav{
  flex-shrink:0!important;gap:8px!important;margin:0!important;padding:0!important;
 }
 
-/* Pulsanti: contorno sottile, fondo trasparente, identici ovunque. */
+/* Pulsanti: contorno leggero, fondo trasparente, identici ovunque (vT1.21). */
 html body .test-unified-nav>.test-unified-control{
  box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
  flex:0 0 42px!important;width:42px!important;height:42px!important;
  min-width:42px!important;min-height:42px!important;max-width:42px!important;max-height:42px!important;
- margin:0!important;padding:0!important;border:1px solid #48534d!important;border-radius:6px!important;
+ margin:0!important;padding:0!important;border:1px solid #a3a69c!important;border-radius:6px!important;
  background:transparent!important;color:#182524!important;box-shadow:none!important;opacity:1!important;
  transform:none!important;text-decoration:none!important;line-height:1!important;cursor:pointer!important;
 }
@@ -49,7 +49,7 @@ html body .test-unified-nav>.test-unified-control svg{
 }
 html body .test-unified-nav>.test-unified-control:focus-visible{outline:3px solid currentColor!important;outline-offset:2px!important}
 html.newsplus-test-dark body .test-unified-nav>.test-unified-control,
-html body.dark .test-unified-nav>.test-unified-control{border-color:#c5cec7!important;color:#f1efe7!important}
+html body.dark .test-unified-nav>.test-unified-control{border-color:#5c6b65!important;color:#f1efe7!important}
 
 /* Spazi tra la testata e il titolo della sezione. */
 html body:has(>.newsplus-global-masthead){padding-top:0!important;margin-top:0!important}
