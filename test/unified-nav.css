@@ -174,3 +174,38 @@ html body>header.mia-header.newsplus-global-masthead+main{padding-top:24px!impor
  html body>.newsplus-global-masthead,html body>header.mia-header.newsplus-global-masthead{padding-top:36px!important;padding-bottom:12px!important}
  html body>.newsplus-global-masthead+.site-header{padding-top:24px!important}
 }
+
+/* vT1.18: one fixed-height masthead box, matching the Home.
+   Supersedes legacy per-section spacing and absolute positioning. */
+html body:has(>.newsplus-global-masthead){padding-top:0!important;margin-top:0!important}
+html body:has(>.newsplus-global-masthead)::before{content:none!important;display:none!important}
+html body>.newsplus-global-masthead{
+ position:relative!important;top:auto!important;left:auto!important;right:auto!important;
+ box-sizing:border-box!important;display:flex!important;flex-direction:row!important;
+ align-items:center!important;justify-content:space-between!important;
+ height:98px!important;min-height:98px!important;max-height:98px!important;
+ width:100%!important;max-width:1160px!important;margin:0 auto!important;
+ padding:42px 32px 14px!important;
+ border-bottom:1px solid #d6d5cd!important;
+}
+html body>.newsplus-global-masthead>.test-unified-nav{
+ position:static!important;top:auto!important;right:auto!important;left:auto!important;
+ bottom:auto!important;inset:auto!important;transform:none!important;
+ margin:0!important;padding:0!important;align-self:center!important;
+ display:flex!important;align-items:center!important;gap:8px!important;
+}
+html body>.newsplus-global-masthead>a:first-child{align-self:center!important;margin:0!important}
+html body>.newsplus-global-masthead+header.site-header{
+ margin:0 auto!important;padding:24px 32px!important;min-height:0!important;
+}
+html body>.newsplus-global-masthead+header.site-header .test-header-row{margin:0!important;padding:0!important}
+html body>.newsplus-global-masthead+header.site-header h1{margin:0!important}
+html body>.newsplus-global-masthead+header:not(.site-header){margin-top:0!important;padding-top:24px!important}
+html body>header.mia-header.newsplus-global-masthead+main{padding-top:24px!important}
+@media(max-width:700px){
+ html body>.newsplus-global-masthead{
+  height:90px!important;min-height:90px!important;max-height:90px!important;
+  padding:36px 18px 12px!important;
+ }
+ html body>.newsplus-global-masthead+header.site-header{padding:24px 18px!important}
+}
