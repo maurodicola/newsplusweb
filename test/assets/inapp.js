@@ -1,4 +1,4 @@
-/* Avviso per chi apre news+ web dal browser interno di Facebook o Instagram,
+/* Avviso per chi apre News+ Web dal browser interno di Facebook o Instagram,
    che blocca alcune dirette TV: propone di aprire la pagina nel browser abituale. */
 (function () {
   var ua = navigator.userAgent || '';
@@ -27,7 +27,7 @@
 
   var msg = el('p', 'inapp-msg');
   msg.appendChild(el('strong', null, 'Stai usando il browser interno di ' + app + '.'));
-  msg.appendChild(document.createTextNode(' Alcune dirette TV potrebbero non funzionare: per un’esperienza completa apri news+ web nel tuo browser abituale.'));
+  msg.appendChild(document.createTextNode(' Alcune dirette TV potrebbero non funzionare: per un’esperienza completa apri News+ Web nel tuo browser abituale.'));
   bar.appendChild(msg);
 
   var actions = el('div', 'inapp-actions');
