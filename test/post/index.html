@@ -131,7 +131,7 @@ html.tv-silk body.pastel-directory .writing p{font-size:32px;line-height:1.2;mar
 html.tv-silk body.pastel-directory .writing .meta{font-size:24px;line-height:1.2;margin-top:auto;flex:none}
 </style><script>
 (function(){if(!document.documentElement.classList.contains('tv-silk'))return;
-function fit(){document.querySelectorAll('.writing').forEach(function(a){var h=a.querySelector('h3'),p=a.querySelector('p'),m=a.querySelector('.meta');if(!h||!p)return;
+function fit(){document.querySelectorAll('.writing:not(.writing-with-cover)').forEach(function(a){var h=a.querySelector('h3'),p=a.querySelector('p'),m=a.querySelector('.meta');if(!h||!p)return;
 h.style.flexShrink='0';h.style.fontSize='40.8px';var n=40.8;
 while(n>16&&(h.scrollWidth>h.clientWidth+1||h.offsetHeight>a.clientHeight*.55)){n-=.5;h.style.fontSize=n+'px';}
 if(p.dataset.tvShort)p.textContent=p.dataset.tvShort;
@@ -144,7 +144,20 @@ document.addEventListener('DOMContentLoaded',fit);window.addEventListener('resiz
 <style id="test-desktop-nav-alignment">
 /* Desktop Edge: align navigation with Home / La mia News+. */
 @media(min-width:701px){html body.pastel-directory .test-header-actions{position:relative;left:-3px;top:-13px;gap:8px}}
-</style></head>
+</style><style>
+.writing-with-cover .post-cover {
+  display:block;
+  inline-size:100%;
+  max-inline-size:32rem;
+  block-size:auto;
+  aspect-ratio:16 / 9;
+  margin-block-end:.8rem;
+}
+html.tv-silk body.pastel-directory .writings .post-with-cover {aspect-ratio:auto}
+html.tv-silk body.pastel-directory .writing-with-cover {height:auto;overflow:visible}
+html.tv-silk body.pastel-directory .writing-with-cover .post-cover {flex:none;margin-block-end:.35rem}
+</style>
+</head>
 <body class="pastel-directory"><span id="newsplus-test-marker" aria-label="Versione TEST" style="position:fixed;inset:8px auto auto 8px;z-index:10000;pointer-events:none;border-radius:4px;padding:3px 7px;background:#983d28;color:#fff;font:700 11px/1.3 system-ui,sans-serif;letter-spacing:1px">TEST</span>
   <header class="site-header">
     <div class="test-header-row"><h1>Post</h1><div class="test-header-actions"></div></div>
@@ -155,8 +168,9 @@ document.addEventListener('DOMContentLoaded',fit);window.addEventListener('resiz
     <section class="group" data-tone="4">
       <h2>Ultimi post</h2>
       <ul class="writings">
-        <li>
-          <a class="writing featured" href="noi-gaia/">
+        <li class="post-with-cover">
+          <a class="writing featured writing-with-cover" href="noi-gaia/">
+            <img class="post-cover" src="noi-gaia/noi-gaia-16x9.jpg" alt="Due sedie sotto il portico di un cortile bagnato dalla pioggia" width="1600" height="900" decoding="async">
             <h3>Noi, Gaia</h3>
             <p data-tv-short="Dodici ore in un mondo connesso.">Dodici ore in un mondo connesso: un turno all’approdo, il tempo per sé e la pioggia in un cortile di pietra.</p>
             <div class="meta">Lettura: 3 min</div>
