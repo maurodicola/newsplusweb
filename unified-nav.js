@@ -17,9 +17,9 @@ nav.classList.add('test-unified-nav');
 nav.setAttribute('aria-label','Navigazione');
 const articlePath=!!article;
 const homeHref=articlePath?'../../':'../';
-const back=document.createElement('button');back.type='button';back.className='test-unified-control';back.title='Indietro';back.setAttribute('aria-label','Indietro');back.innerHTML=iconBack;back.addEventListener('click',()=>{if(history.length>1)history.back();else location.href=homeHref;});
-const home=document.createElement('a');home.className='test-unified-control';home.href=homeHref;home.title='Home';home.setAttribute('aria-label','Torna alla home');home.innerHTML=iconHome;
-const theme=document.createElement('button');theme.type='button';theme.className='test-unified-control';theme.title='Giorno / notte';theme.setAttribute('aria-label','Cambia modalità giorno e notte');theme.innerHTML=iconTheme;
+const back=document.createElement('button');back.type='button';back.className='test-unified-control';back.dataset.tooltip='Indietro';back.setAttribute('aria-label','Indietro');back.innerHTML=iconBack;back.addEventListener('click',()=>{if(history.length>1)history.back();else location.href=homeHref;});
+const home=document.createElement('a');home.className='test-unified-control';home.href=homeHref;home.dataset.tooltip='Home';home.setAttribute('aria-label','Torna alla home');home.innerHTML=iconHome;
+const theme=document.createElement('button');theme.type='button';theme.className='test-unified-control';theme.dataset.tooltip='Giorno / notte';theme.setAttribute('aria-label','Cambia modalità giorno e notte');theme.innerHTML=iconTheme;
 nav.append(back,home,theme);
 const existingMiaHeader=!article?document.querySelector('body > header.mia-header'):null;
 const masthead=article?document.querySelector('.editorial-bar'):(existingMiaHeader||document.createElement('div'));
@@ -49,5 +49,16 @@ apply(dark);
 theme.addEventListener('click',()=>apply(!document.documentElement.classList.contains('newsplus-test-dark')));
 const top=document.querySelector('.back-to-top');if(top){top.addEventListener('click',()=>{nav.querySelector('.test-unified-control')?.focus({preventScroll:true});});}
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+
+/* Tooltip unico: compare al passaggio del mouse e quando l'elemento
+   riceve il fuoco da tastiera o telecomando (Fire TV). */
+function initTooltips(){
+const tip=document.createElement('div');tip.className='np-tooltip';tip.setAttribute('aria-hidden','true');document.body.appendChild(tip);let current=null;
+function show(el){current=el;tip.textContent=el.getAttribute('data-tooltip');const r=el.getBoundingClientRect();tip.style.left=(r.left+r.width/2)+'px';tip.style.top=(r.bottom+8)+'px';requestAnimationFrame(()=>{const tr=tip.getBoundingClientRect();const x=Math.min(Math.max(tr.left,8),innerWidth-tr.width-8);tip.style.left=(x+tr.width/2)+'px';if(tr.bottom>innerHeight-8)tip.style.top=(r.top-tr.height-8)+'px';tip.classList.add('is-visible')});}
+function hide(el){if(current!==el)return;current=null;tip.classList.remove('is-visible');}
+document.querySelectorAll('[data-tooltip]').forEach(el=>{el.addEventListener('mouseenter',()=>show(el));el.addEventListener('mouseleave',()=>hide(el));el.addEventListener('focus',()=>show(el));el.addEventListener('blur',()=>hide(el));});
+addEventListener('scroll',()=>{if(current)hide(current);},{passive:true});
+}
+function start(){init();initTooltips();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
